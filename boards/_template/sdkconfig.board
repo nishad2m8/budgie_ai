@@ -1,0 +1,14 @@
+# ---- <Vendor> <Board name> ------------------------------------------------
+# Board-only Kconfig values. Shared values are in the root sdkconfig.defaults.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="boards/_template/partitions.csv"
+
+# With PSRAM (recommended for voice):
+# CONFIG_SPIRAM=y
+# CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+#
+# Without PSRAM: copy the memory section of
+# boards/waveshare_c6_amoled_216/sdkconfig.board

@@ -1,0 +1,10 @@
+<project theme="simple" lvgl_version="9.5.0">
+    <targets>
+        <target name="esp_mosaico">
+            <display width="480" height="480"/>
+        </target>
+        <target name="waveshare_c6_amoled_216">
+            <display width="480" height="480"/>
+        </target>
+    </targets>
+</project>

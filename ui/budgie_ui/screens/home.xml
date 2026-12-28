@@ -1,0 +1,210 @@
+<screen permanent="true">
+	<styles>
+		<style name="style_mic_live" outline_width="14" outline_color="#color_btn_end" outline_opa="110" />
+		<style
+			name="style_clear_btn"
+			bg_color="#color_danger"
+			bg_grad_color="#color_danger"
+			outline_width="4"
+			outline_color="#color_danger_halo"
+			shadow_width="12"
+			shadow_offset_y="3"
+			shadow_color="#color_danger"
+		/>
+		<style name="style_side_btn" width="64" height="64" />
+	</styles>
+	<styles if_target="waveshare_c6_amoled_216">
+		<style name="style_side_btn" width="84" height="84" />
+	</styles>
+
+	<view style_bg_color="#color_bg" style_bg_opa="255" style_pad_all="0" scrollable="false">
+		<status_bar align="top_mid" />
+
+		<lv_label name="subtitle_label" text="Personal AI Assistant" align="top_mid" y="62" style_text_font="font_body" style_text_color="#color_muted" />
+
+		<lv_obj
+			name="budgie_mode_poses"
+			width="229"
+			height="224"
+			align="top_mid"
+			x="-20"
+			y="104"
+			clickable="true"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_radius="0"
+		>
+			<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_mode" />
+			<event_cb callback="budgie_tap_cb" trigger="clicked" />
+			<lv_image name="budgie_idle" src="img_budgie_idle" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_idle" />
+			</lv_image>
+			<lv_image name="budgie_listening" src="img_budgie_listening" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_listening" />
+			</lv_image>
+			<lv_image name="budgie_thinking" src="img_budgie_thinking" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_thinking" />
+			</lv_image>
+			<lv_image name="budgie_talking" src="img_budgie_talking" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_talking" />
+			</lv_image>
+			<lv_image name="budgie_recorded" src="img_budgie_idle" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
+			</lv_image>
+		</lv_obj>
+		<lv_obj
+			name="budgie_extra_poses"
+			width="229"
+			height="224"
+			align="top_mid"
+			x="-20"
+			y="104"
+			clickable="true"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="0"
+			style_radius="0"
+		>
+			<bind_flag_if_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_mode" />
+			<event_cb callback="budgie_tap_cb" trigger="clicked" />
+			<lv_image name="budgie_love" src="img_budgie_love" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_love" />
+			</lv_image>
+			<lv_image name="budgie_wave" src="img_budgie_wave" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_wave" />
+			</lv_image>
+			<lv_image name="budgie_wifi_thinking" src="img_budgie_thinking" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_thinking" />
+			</lv_image>
+			<lv_image name="budgie_wifi_talking" src="img_budgie_talking" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_talking" />
+			</lv_image>
+			<lv_image name="budgie_wifi_listening" src="img_budgie_listening" align="center">
+				<bind_flag_if_not_eq subject="subject_budgie_pose" flag="hidden" ref_value="#pose_listening" />
+			</lv_image>
+		</lv_obj>
+
+		<speech_bubble
+			name="bubble_idle"
+			align="top_mid"
+			y="238"
+			title="Hi! I'm Budgie."
+			text="How can I help you today?"
+		>
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_idle" />
+		</speech_bubble>
+		<speech_bubble
+			name="bubble_listening"
+			align="top_mid"
+			y="238"
+			title="I'm listening..."
+			text="Go ahead, ask me anything."
+		>
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_listening" />
+		</speech_bubble>
+		<speech_bubble
+			name="bubble_thinking"
+			align="top_mid"
+			y="238"
+			title="Hmm, let me think..."
+			text="One moment please."
+		>
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_thinking" />
+		</speech_bubble>
+		<speech_bubble
+			name="bubble_talking"
+			align="top_mid"
+			y="238"
+			title="Here's what I think!"
+			text="Tap the mic to ask more."
+		>
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_talking" />
+		</speech_bubble>
+		<speech_bubble name="bubble_recorded" align="top_mid" y="238" title="Got it!" text="Tap to send">
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
+		</speech_bubble>
+		<lv_button name="clear_btn" width="40" height="40" x="142" y="228" ext_click_area="6">
+			<style name="style_round_btn" />
+			<style name="style_clear_btn" />
+			<style name="style_round_btn_pressed" selector="pressed" />
+			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
+			<lv_image src="img_icon_close" align="center" />
+			<event_cb callback="home_clear_cb" trigger="clicked" />
+		</lv_button>
+
+		<lv_obj
+			name="actions"
+			width="content"
+			height="content"
+			align="top_mid"
+			y="336"
+			scrollable="false"
+			style_bg_opa="0"
+			style_border_width="0"
+			style_pad_all="16"
+			style_layout="flex"
+			style_flex_flow="row"
+			style_flex_cross_place="center"
+			style_pad_column="40"
+		>
+			<lv_button name="keyboard_btn">
+				<style name="style_round_btn" />
+				<style name="style_side_btn" />
+				<style name="style_round_btn_pressed" selector="pressed" />
+				<lv_image src="img_icon_keyboard" align="center" />
+				<screen_load_event screen="chat" anim_type="move_left" duration="#screen_anim_ms" />
+			</lv_button>
+			<lv_button name="mic_btn" width="84" height="84">
+				<style name="style_round_btn" />
+				<style name="style_round_btn_pressed" selector="pressed" />
+				<bind_style name="style_mic_live" subject="subject_budgie_mode" ref_value="#mode_listening" />
+				<lv_obj
+					name="mic_icon"
+					width="40"
+					height="40"
+					align="center"
+					clickable="false"
+					scrollable="false"
+					style_bg_opa="0"
+					style_border_width="0"
+					style_pad_all="0"
+					style_radius="0"
+				>
+					<bind_flag_if_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_listening" />
+					<lv_image src="img_icon_mic" align="center">
+						<bind_flag_if_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
+					</lv_image>
+				</lv_obj>
+				<lv_image name="send" src="img_icon_send_large" align="center">
+					<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
+				</lv_image>
+				<lv_obj
+					name="stop"
+					width="24"
+					height="24"
+					align="center"
+					clickable="false"
+					scrollable="false"
+					style_bg_opa="255"
+					style_bg_color="0xffffff"
+					style_border_width="0"
+					style_radius="6"
+				>
+					<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_listening" />
+				</lv_obj>
+				<event_cb callback="home_mic_cb" trigger="clicked" />
+			</lv_button>
+			<lv_button name="camera_btn" width="64" height="64" hidden="#camera_hidden">
+				<style name="style_round_btn" />
+				<style name="style_round_btn_pressed" selector="pressed" />
+				<lv_image src="img_icon_camera" align="center" />
+				<subject_set_int_event subject="subject_photo_taken" value="0" />
+				<subject_set_int_event subject="subject_camera_origin" value="#origin_home" />
+				<screen_create_event screen="camera" anim_type="fade_in" duration="#screen_fade_ms" />
+			</lv_button>
+		</lv_obj>
+	</view>
+</screen>

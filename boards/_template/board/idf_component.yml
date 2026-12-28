@@ -1,0 +1,8 @@
+# Driver components this board needs, e.g.
+#   espressif/esp_lcd_st7789: "^1.0.0"
+#   espressif/esp_lcd_touch_gt911: "^1.0.0"
+#   espressif/esp_codec_dev: "^1.6.0"
+#   espressif/button: "^4.1.0"
+dependencies:
+  idf: ">=5.5"
+  lvgl/lvgl: "==9.5.0"
