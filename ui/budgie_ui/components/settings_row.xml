@@ -9,7 +9,7 @@
 	</previews>
 
 	<view extends="lv_obj" width="100%" height="content" scrollable="false"
-		style_bg_opa="0" style_border_width="0" style_radius="0" style_pad_hor="16" style_pad_ver="14" style_pad_column="12"
+		style_bg_opa="0" style_border_width="0" style_radius="0" style_pad_hor="#row_pad_hor" style_pad_ver="#row_pad_ver" style_pad_column="12"
 		style_layout="flex" style_flex_flow="row" style_flex_cross_place="center">
 		<lv_obj name="labels" flex_grow="1" height="content" scrollable="false" clickable="false"
 			style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_row="2"

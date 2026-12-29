@@ -47,10 +47,10 @@ lv_obj_t * settings_slider_create(lv_obj_t * parent, const char * title, lv_subj
         lv_obj_set_style_bg_opa(lv_obj_0, 0, 0);
         lv_obj_set_style_border_width(lv_obj_0, 0, 0);
         lv_obj_set_style_radius(lv_obj_0, 0, 0);
-        lv_obj_set_style_pad_hor(lv_obj_0, 16, 0);
-        lv_obj_set_style_pad_top(lv_obj_0, 14, 0);
-        lv_obj_set_style_pad_bottom(lv_obj_0, 20, 0);
-        lv_obj_set_style_pad_row(lv_obj_0, 14, 0);
+        lv_obj_set_style_pad_hor(lv_obj_0, ROW_PAD_HOR, 0);
+        lv_obj_set_style_pad_top(lv_obj_0, ROW_PAD_VER, 0);
+        lv_obj_set_style_pad_bottom(lv_obj_0, SLIDER_PAD_BOTTOM, 0);
+        lv_obj_set_style_pad_row(lv_obj_0, SLIDER_PAD_ROW, 0);
         lv_obj_set_style_layout(lv_obj_0, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(lv_obj_0, LV_FLEX_FLOW_COLUMN, 0);
 

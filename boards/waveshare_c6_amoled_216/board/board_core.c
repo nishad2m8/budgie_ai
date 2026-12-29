@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "board.h"
+#include "board_camera.h"
 #include "board_internal.h"
 #include "board_pins.h"
 
@@ -16,6 +17,7 @@ static const board_info_t s_info = {
     .has_battery = true,
     .can_power_off = true,
     .has_talk_button = true,          /* BOOT key */
+    .has_camera = false,
     /* No PSRAM: recordings are kept as IMA ADPCM, 16 kHz x 8 s = 64 KB
      * (as PCM it would be 256 KB). audio_io shortens it if RAM is low. */
     .audio_record_rate = 16000,
@@ -59,3 +61,9 @@ esp_err_t board_init(void)
     ESP_LOGI(TAG, "%s ready", s_info.name);
     return ESP_OK;
 }
+
+/* No camera on this board (has_camera = false) */
+esp_err_t board_camera_start(void) { return ESP_ERR_NOT_SUPPORTED; }
+esp_err_t board_camera_read(uint16_t *rgb565) { return ESP_ERR_NOT_SUPPORTED; }
+esp_err_t board_camera_encode_jpeg(const uint16_t *rgb565, uint8_t **jpeg, size_t *jpeg_len) { return ESP_ERR_NOT_SUPPORTED; }
+void board_camera_stop(void) {}

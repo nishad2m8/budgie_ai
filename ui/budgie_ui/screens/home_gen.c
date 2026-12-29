@@ -52,18 +52,18 @@ lv_obj_t * home_create(void)
         lv_style_init(&style_clear_btn);
         lv_style_init(&style_side_btn);
 
-        lv_style_set_outline_width(&style_mic_live, 14);
+        lv_style_set_outline_width(&style_mic_live, MIC_LIVE_W);
         lv_style_set_outline_color(&style_mic_live, COLOR_BTN_END);
         lv_style_set_outline_opa(&style_mic_live, 110);
         lv_style_set_bg_color(&style_clear_btn, COLOR_DANGER);
         lv_style_set_bg_grad_color(&style_clear_btn, COLOR_DANGER);
-        lv_style_set_outline_width(&style_clear_btn, 4);
+        lv_style_set_outline_width(&style_clear_btn, CLEAR_BTN_HALO_W);
         lv_style_set_outline_color(&style_clear_btn, COLOR_DANGER_HALO);
         lv_style_set_shadow_width(&style_clear_btn, 12);
         lv_style_set_shadow_offset_y(&style_clear_btn, 3);
         lv_style_set_shadow_color(&style_clear_btn, COLOR_DANGER);
-        lv_style_set_width(&style_side_btn, 64);
-        lv_style_set_height(&style_side_btn, 64);
+        lv_style_set_width(&style_side_btn, SIDE_BTN_SIZE);
+        lv_style_set_height(&style_side_btn, SIDE_BTN_SIZE);
 
         #if BUDGIE_UI_CHECK_COMPILE_TARGET(BUDGIE_UI_TARGET_WAVESHARE_C6_AMOLED_216)
         if (budgie_ui_check_target(BUDGIE_UI_TARGET_WAVESHARE_C6_AMOLED_216)) {
@@ -94,17 +94,17 @@ lv_obj_t * home_create(void)
         lv_obj_set_name(subtitle_label, "subtitle_label");
         lv_label_set_text(subtitle_label, "Personal AI Assistant");
         lv_obj_set_align(subtitle_label, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(subtitle_label, 62);
+        lv_obj_set_y(subtitle_label, HOME_SUBTITLE_Y);
         lv_obj_set_style_text_font(subtitle_label, font_body, 0);
         lv_obj_set_style_text_color(subtitle_label, COLOR_MUTED, 0);
 
         lv_obj_t * budgie_mode_poses = lv_obj_create(lv_obj_0);
         lv_obj_set_name(budgie_mode_poses, "budgie_mode_poses");
-        lv_obj_set_width(budgie_mode_poses, 229);
-        lv_obj_set_height(budgie_mode_poses, 224);
+        lv_obj_set_width(budgie_mode_poses, BUDGIE_W);
+        lv_obj_set_height(budgie_mode_poses, BUDGIE_H);
         lv_obj_set_align(budgie_mode_poses, LV_ALIGN_TOP_MID);
-        lv_obj_set_x(budgie_mode_poses, -20);
-        lv_obj_set_y(budgie_mode_poses, 104);
+        lv_obj_set_x(budgie_mode_poses, BUDGIE_X);
+        lv_obj_set_y(budgie_mode_poses, BUDGIE_Y);
         lv_obj_set_flag(budgie_mode_poses, LV_OBJ_FLAG_CLICKABLE, true);
         lv_obj_set_flag(budgie_mode_poses, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_style_bg_opa(budgie_mode_poses, 0, 0);
@@ -145,11 +145,11 @@ lv_obj_t * home_create(void)
 
         lv_obj_t * budgie_extra_poses = lv_obj_create(lv_obj_0);
         lv_obj_set_name(budgie_extra_poses, "budgie_extra_poses");
-        lv_obj_set_width(budgie_extra_poses, 229);
-        lv_obj_set_height(budgie_extra_poses, 224);
+        lv_obj_set_width(budgie_extra_poses, BUDGIE_W);
+        lv_obj_set_height(budgie_extra_poses, BUDGIE_H);
         lv_obj_set_align(budgie_extra_poses, LV_ALIGN_TOP_MID);
-        lv_obj_set_x(budgie_extra_poses, -20);
-        lv_obj_set_y(budgie_extra_poses, 104);
+        lv_obj_set_x(budgie_extra_poses, BUDGIE_X);
+        lv_obj_set_y(budgie_extra_poses, BUDGIE_Y);
         lv_obj_set_flag(budgie_extra_poses, LV_OBJ_FLAG_CLICKABLE, true);
         lv_obj_set_flag(budgie_extra_poses, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_style_bg_opa(budgie_extra_poses, 0, 0);
@@ -191,39 +191,44 @@ lv_obj_t * home_create(void)
         lv_obj_t * bubble_idle = speech_bubble_create(lv_obj_0, "Hi! I'm Budgie.", "How can I help you today?");
         lv_obj_set_name(bubble_idle, "bubble_idle");
         lv_obj_set_align(bubble_idle, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(bubble_idle, 238);
+        lv_obj_set_x(bubble_idle, HOME_BUBBLE_X);
+        lv_obj_set_y(bubble_idle, HOME_BUBBLE_Y);
         lv_obj_bind_flag_if_not_eq(bubble_idle, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_IDLE);
 
         lv_obj_t * bubble_listening = speech_bubble_create(lv_obj_0, "I'm listening...", "Go ahead, ask me anything.");
         lv_obj_set_name(bubble_listening, "bubble_listening");
         lv_obj_set_align(bubble_listening, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(bubble_listening, 238);
+        lv_obj_set_x(bubble_listening, HOME_BUBBLE_X);
+        lv_obj_set_y(bubble_listening, HOME_BUBBLE_Y);
         lv_obj_bind_flag_if_not_eq(bubble_listening, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_LISTENING);
 
         lv_obj_t * bubble_thinking = speech_bubble_create(lv_obj_0, "Hmm, let me think...", "One moment please.");
         lv_obj_set_name(bubble_thinking, "bubble_thinking");
         lv_obj_set_align(bubble_thinking, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(bubble_thinking, 238);
+        lv_obj_set_x(bubble_thinking, HOME_BUBBLE_X);
+        lv_obj_set_y(bubble_thinking, HOME_BUBBLE_Y);
         lv_obj_bind_flag_if_not_eq(bubble_thinking, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_THINKING);
 
         lv_obj_t * bubble_talking = speech_bubble_create(lv_obj_0, "Here's what I think!", "Tap the mic to ask more.");
         lv_obj_set_name(bubble_talking, "bubble_talking");
         lv_obj_set_align(bubble_talking, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(bubble_talking, 238);
+        lv_obj_set_x(bubble_talking, HOME_BUBBLE_X);
+        lv_obj_set_y(bubble_talking, HOME_BUBBLE_Y);
         lv_obj_bind_flag_if_not_eq(bubble_talking, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_TALKING);
 
         lv_obj_t * bubble_recorded = speech_bubble_create(lv_obj_0, "Got it!", "Tap to send");
         lv_obj_set_name(bubble_recorded, "bubble_recorded");
         lv_obj_set_align(bubble_recorded, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(bubble_recorded, 238);
+        lv_obj_set_x(bubble_recorded, HOME_BUBBLE_X);
+        lv_obj_set_y(bubble_recorded, HOME_BUBBLE_Y);
         lv_obj_bind_flag_if_not_eq(bubble_recorded, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_RECORDED);
 
         lv_obj_t * clear_btn = lv_button_create(lv_obj_0);
         lv_obj_set_name(clear_btn, "clear_btn");
-        lv_obj_set_width(clear_btn, 40);
-        lv_obj_set_height(clear_btn, 40);
-        lv_obj_set_x(clear_btn, 142);
-        lv_obj_set_y(clear_btn, 228);
+        lv_obj_set_width(clear_btn, CLEAR_BTN_SIZE);
+        lv_obj_set_height(clear_btn, CLEAR_BTN_SIZE);
+        lv_obj_set_x(clear_btn, CLEAR_BTN_X);
+        lv_obj_set_y(clear_btn, CLEAR_BTN_Y);
         lv_obj_set_ext_click_area(clear_btn, 6);
         lv_obj_add_style(clear_btn, &style_round_btn, 0);
         lv_obj_add_style(clear_btn, &style_clear_btn, 0);
@@ -240,15 +245,15 @@ lv_obj_t * home_create(void)
         lv_obj_set_width(actions, LV_SIZE_CONTENT);
         lv_obj_set_height(actions, LV_SIZE_CONTENT);
         lv_obj_set_align(actions, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(actions, 336);
+        lv_obj_set_y(actions, ACTIONS_Y);
         lv_obj_set_flag(actions, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_style_bg_opa(actions, 0, 0);
         lv_obj_set_style_border_width(actions, 0, 0);
-        lv_obj_set_style_pad_all(actions, 16, 0);
+        lv_obj_set_style_pad_all(actions, ACTIONS_PAD, 0);
         lv_obj_set_style_layout(actions, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(actions, LV_FLEX_FLOW_ROW, 0);
         lv_obj_set_style_flex_cross_place(actions, LV_FLEX_ALIGN_CENTER, 0);
-        lv_obj_set_style_pad_column(actions, 40, 0);
+        lv_obj_set_style_pad_column(actions, ACTIONS_GAP, 0);
         lv_obj_t * keyboard_btn = lv_button_create(actions);
         lv_obj_set_name(keyboard_btn, "keyboard_btn");
         lv_obj_add_style(keyboard_btn, &style_round_btn, 0);
@@ -262,15 +267,15 @@ lv_obj_t * home_create(void)
 
         lv_obj_t * mic_btn = lv_button_create(actions);
         lv_obj_set_name(mic_btn, "mic_btn");
-        lv_obj_set_width(mic_btn, 84);
-        lv_obj_set_height(mic_btn, 84);
+        lv_obj_set_width(mic_btn, MIC_BTN_SIZE);
+        lv_obj_set_height(mic_btn, MIC_BTN_SIZE);
         lv_obj_add_style(mic_btn, &style_round_btn, 0);
         lv_obj_add_style(mic_btn, &style_round_btn_pressed, LV_STATE_PRESSED);
         lv_obj_bind_style(mic_btn, &style_mic_live, 0, &subject_budgie_mode, MODE_LISTENING);
         lv_obj_t * mic_icon = lv_obj_create(mic_btn);
         lv_obj_set_name(mic_icon, "mic_icon");
-        lv_obj_set_width(mic_icon, 40);
-        lv_obj_set_height(mic_icon, 40);
+        lv_obj_set_width(mic_icon, MIC_ICON_SIZE);
+        lv_obj_set_height(mic_icon, MIC_ICON_SIZE);
         lv_obj_set_align(mic_icon, LV_ALIGN_CENTER);
         lv_obj_set_flag(mic_icon, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_flag(mic_icon, LV_OBJ_FLAG_SCROLLABLE, false);
@@ -292,23 +297,23 @@ lv_obj_t * home_create(void)
 
         lv_obj_t * stop = lv_obj_create(mic_btn);
         lv_obj_set_name(stop, "stop");
-        lv_obj_set_width(stop, 24);
-        lv_obj_set_height(stop, 24);
+        lv_obj_set_width(stop, STOP_SIZE);
+        lv_obj_set_height(stop, STOP_SIZE);
         lv_obj_set_align(stop, LV_ALIGN_CENTER);
         lv_obj_set_flag(stop, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_flag(stop, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_style_bg_opa(stop, 255, 0);
         lv_obj_set_style_bg_color(stop, lv_color_hex(0xffffff), 0);
         lv_obj_set_style_border_width(stop, 0, 0);
-        lv_obj_set_style_radius(stop, 6, 0);
+        lv_obj_set_style_radius(stop, STOP_RADIUS, 0);
         lv_obj_bind_flag_if_not_eq(stop, &subject_budgie_mode, LV_OBJ_FLAG_HIDDEN, MODE_LISTENING);
 
         lv_obj_add_event_cb(mic_btn, home_mic_cb, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t * camera_btn = lv_button_create(actions);
         lv_obj_set_name(camera_btn, "camera_btn");
-        lv_obj_set_width(camera_btn, 64);
-        lv_obj_set_height(camera_btn, 64);
+        lv_obj_set_width(camera_btn, SIDE_BTN_SIZE);
+        lv_obj_set_height(camera_btn, SIDE_BTN_SIZE);
         lv_obj_set_flag(camera_btn, LV_OBJ_FLAG_HIDDEN, CAMERA_HIDDEN);
         lv_obj_add_style(camera_btn, &style_round_btn, 0);
         lv_obj_add_style(camera_btn, &style_round_btn_pressed, LV_STATE_PRESSED);

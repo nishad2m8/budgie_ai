@@ -198,12 +198,23 @@ static void set_bubble(const char *bubble, const char *title, const char *text)
     }
 }
 
+/* The label's bubble body, less its padding and border */
+int32_t app_ui_internal_bubble_text_width(lv_obj_t *label)
+{
+    if (LV_HOR_RES >= UI_DESIGN_WIDTH) {
+        return BUBBLE_TEXT_WIDTH;
+    }
+    lv_obj_t *body = lv_obj_get_parent(label);
+    return lv_obj_get_style_width(body, LV_PART_MAIN) - lv_obj_get_style_space_left(body, LV_PART_MAIN) -
+           lv_obj_get_style_space_right(body, LV_PART_MAIN);
+}
+
 /* Long replies would push the bubble into the buttons: one line with "..." */
 static void make_single_line(const char *bubble)
 {
     lv_obj_t *x = bubble_label(bubble, "text_label");
     if (x != NULL) {
-        lv_obj_set_width(x, BUBBLE_TEXT_WIDTH);
+        lv_obj_set_width(x, app_ui_internal_bubble_text_width(x));
         lv_obj_set_height(x, lv_font_get_line_height(lv_obj_get_style_text_font(x, LV_PART_MAIN)));
         lv_label_set_long_mode(x, LV_LABEL_LONG_MODE_DOTS);
         lv_obj_set_style_text_align(x, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
@@ -224,15 +235,15 @@ static void toast(const char *text)
     lv_obj_t *t = lv_label_create(lv_layer_top());
     lv_label_set_text(t, ascii(text));
     lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_WRAP);
-    lv_obj_set_width(t, 400);
+    lv_obj_set_width(t, ui_px(400));
     lv_obj_set_style_text_align(t, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_color(t, lv_color_white(), LV_PART_MAIN);
     lv_obj_set_style_text_font(t, font_body, LV_PART_MAIN);
     lv_obj_set_style_bg_color(t, COLOR_TEXT, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(t, LV_OPA_90, LV_PART_MAIN);
-    lv_obj_set_style_radius(t, 20, LV_PART_MAIN);
-    lv_obj_set_style_pad_all(t, 12, LV_PART_MAIN);
-    lv_obj_align(t, LV_ALIGN_BOTTOM_MID, 0, -24);
+    lv_obj_set_style_radius(t, ui_px(20), LV_PART_MAIN);
+    lv_obj_set_style_pad_all(t, ui_px(12), LV_PART_MAIN);
+    lv_obj_align(t, LV_ALIGN_BOTTOM_MID, 0, ui_px(-24));
     lv_obj_delete_delayed(t, TOAST_MS);
 }
 
@@ -463,7 +474,7 @@ static uint32_t wifi_intro_item(const char *text)
     lv_text_get_size(&size, ascii(text), lv_obj_get_style_text_font(x, LV_PART_MAIN),
                      lv_obj_get_style_text_letter_space(x, LV_PART_MAIN), 0, LV_COORD_MAX,
                      LV_TEXT_FLAG_NONE);
-    const int32_t overflow = size.x - BUBBLE_TEXT_WIDTH;
+    const int32_t overflow = size.x - app_ui_internal_bubble_text_width(x);
     if (overflow <= 0) {
         idle_text_mode(LV_LABEL_LONG_MODE_DOTS);
         return INTRO_STILL_MS;
@@ -718,11 +729,14 @@ void settings_power_off_cb(lv_event_t *e)
 }
 
 /* Typed chat answers are shown as text only (no speech) */
-/* This firmware has no camera, so with_photo is always false (no photo tile in its view) */
 void budgie_chat_on_send(const char *text, bool with_photo)
 {
-    const assistant_question_t q = { .text = text, .speak = false };
-    const bool empty = text == NULL || text[0] == '\0';
+    assistant_question_t q = { .text = text, .speak = false };
+    if (with_photo && !ui_camera_get_photo(&q.jpeg, &q.jpeg_len)) {
+        budgie_chat_set_response("That photo didn't work. Please take it again.");
+        return;
+    }
+    const bool empty = (text == NULL || text[0] == '\0') && q.jpeg == NULL;
     esp_err_t err = ESP_ERR_INVALID_ARG;
     if (!empty && s_ui.cb.on_ask != NULL) {
         err = s_ui.cb.on_ask(&q, s_ui.cb.user_ctx);
@@ -731,6 +745,9 @@ void budgie_chat_on_send(const char *text, bool with_photo)
         budgie_chat_set_response("I'm still busy with the last question. Try again in a moment.");
     } else if (err != ESP_OK) {
         budgie_chat_set_response("Type a message, then tap Send.");
+    }
+    if (with_photo) {
+        ui_camera_drop_photo();   /* assistant_ask() copied it */
     }
 }
 
@@ -768,6 +785,7 @@ static void build_ui(const char *app_version, const char *hostname)
     make_single_line("bubble_idle");
     ui_reply_init();
     ui_history_init();
+    ui_camera_init();
 
     lv_subject_t *settings[] = { &subject_volume, &subject_brightness, &subject_screen_timeout,
                                  &subject_clock_format, &subject_chirps, &subject_kid_safe };

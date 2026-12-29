@@ -61,74 +61,106 @@ lv_obj_t * home = NULL;
  *----------------*/
 
 lv_font_t * font_title;
-extern lv_font_t font_title_data;
+extern lv_font_t font_title_m5stack_cores3_lite_data;
 lv_font_t * font_status;
-extern lv_font_t font_status_data;
+extern lv_font_t font_status_m5stack_cores3_lite_data;
 lv_font_t * font_body;
-extern lv_font_t font_body_data;
+extern lv_font_t font_body_m5stack_cores3_lite_data;
 lv_font_t * font_bubble_title;
-extern lv_font_t font_bubble_title_data;
+extern lv_font_t font_bubble_title_m5stack_cores3_lite_data;
 lv_font_t * font_bubble_text;
-extern lv_font_t font_bubble_text_data;
+extern lv_font_t font_bubble_text_m5stack_cores3_lite_data;
 lv_font_t * font_key_digit;
-extern lv_font_t font_key_digit_data;
+extern lv_font_t font_key_digit_m5stack_cores3_lite_data;
 lv_font_t * font_row_title;
+extern lv_font_t font_row_title_m5stack_cores3_lite_data;
+extern lv_font_t font_title_data;
+extern lv_font_t font_status_data;
+extern lv_font_t font_body_data;
+extern lv_font_t font_bubble_title_data;
+extern lv_font_t font_bubble_text_data;
+extern lv_font_t font_key_digit_data;
 extern lv_font_t font_row_title_data;
 
 /*----------------
  * Images
  *----------------*/
 
-/* Targets: any */
+/* Targets: m5stack_cores3_lite */
 const void * img_wifi_0 = NULL;
-extern const void * img_wifi_0_data;
+extern const void * img_wifi_0_m5stack_cores3_lite_data;
 const void * img_wifi_1 = NULL;
-extern const void * img_wifi_1_data;
+extern const void * img_wifi_1_m5stack_cores3_lite_data;
 const void * img_wifi_2 = NULL;
-extern const void * img_wifi_2_data;
+extern const void * img_wifi_2_m5stack_cores3_lite_data;
 const void * img_wifi_3 = NULL;
+extern const void * img_wifi_3_m5stack_cores3_lite_data;
+const void * img_budgie_idle = NULL;
+extern const void * img_budgie_idle_m5stack_cores3_lite_data;
+const void * img_budgie_listening = NULL;
+extern const void * img_budgie_listening_m5stack_cores3_lite_data;
+const void * img_budgie_thinking = NULL;
+extern const void * img_budgie_thinking_m5stack_cores3_lite_data;
+const void * img_budgie_talking = NULL;
+extern const void * img_budgie_talking_m5stack_cores3_lite_data;
+const void * img_budgie_love = NULL;
+extern const void * img_budgie_love_m5stack_cores3_lite_data;
+const void * img_budgie_wave = NULL;
+extern const void * img_budgie_wave_m5stack_cores3_lite_data;
+const void * img_budgie_avatar = NULL;
+extern const void * img_budgie_avatar_m5stack_cores3_lite_data;
+const void * img_icon_mic = NULL;
+extern const void * img_icon_mic_m5stack_cores3_lite_data;
+const void * img_icon_camera = NULL;
+extern const void * img_icon_camera_m5stack_cores3_lite_data;
+const void * img_icon_keyboard = NULL;
+extern const void * img_icon_keyboard_m5stack_cores3_lite_data;
+const void * img_icon_settings = NULL;
+extern const void * img_icon_settings_m5stack_cores3_lite_data;
+const void * img_icon_back = NULL;
+extern const void * img_icon_back_m5stack_cores3_lite_data;
+const void * img_icon_back_light = NULL;
+extern const void * img_icon_back_light_m5stack_cores3_lite_data;
+const void * img_icon_photo = NULL;
+extern const void * img_icon_photo_m5stack_cores3_lite_data;
+const void * img_icon_camera_small = NULL;
+extern const void * img_icon_camera_small_m5stack_cores3_lite_data;
+const void * img_icon_close_small = NULL;
+extern const void * img_icon_close_small_m5stack_cores3_lite_data;
+const void * img_icon_backspace = NULL;
+extern const void * img_icon_backspace_m5stack_cores3_lite_data;
+const void * img_icon_close = NULL;
+extern const void * img_icon_close_m5stack_cores3_lite_data;
+const void * img_icon_send = NULL;
+extern const void * img_icon_send_m5stack_cores3_lite_data;
+const void * img_icon_send_large = NULL;
+extern const void * img_icon_send_large_m5stack_cores3_lite_data;
+/* Targets: any */
+extern const void * img_wifi_0_data;
+extern const void * img_wifi_1_data;
+extern const void * img_wifi_2_data;
 extern const void * img_wifi_3_data;
 const void * img_battery_frame = NULL;
 extern const void * img_battery_frame_data;
-const void * img_budgie_idle = NULL;
 extern const void * img_budgie_idle_data;
-const void * img_budgie_listening = NULL;
 extern const void * img_budgie_listening_data;
-const void * img_budgie_thinking = NULL;
 extern const void * img_budgie_thinking_data;
-const void * img_budgie_talking = NULL;
 extern const void * img_budgie_talking_data;
-const void * img_budgie_love = NULL;
 extern const void * img_budgie_love_data;
-const void * img_budgie_wave = NULL;
 extern const void * img_budgie_wave_data;
-const void * img_budgie_avatar = NULL;
 extern const void * img_budgie_avatar_data;
-const void * img_icon_mic = NULL;
 extern const void * img_icon_mic_data;
-const void * img_icon_camera = NULL;
 extern const void * img_icon_camera_data;
-const void * img_icon_keyboard = NULL;
 extern const void * img_icon_keyboard_data;
-const void * img_icon_settings = NULL;
 extern const void * img_icon_settings_data;
-const void * img_icon_back = NULL;
 extern const void * img_icon_back_data;
-const void * img_icon_back_light = NULL;
 extern const void * img_icon_back_light_data;
-const void * img_icon_photo = NULL;
 extern const void * img_icon_photo_data;
-const void * img_icon_camera_small = NULL;
 extern const void * img_icon_camera_small_data;
-const void * img_icon_close_small = NULL;
 extern const void * img_icon_close_small_data;
-const void * img_icon_backspace = NULL;
 extern const void * img_icon_backspace_data;
-const void * img_icon_close = NULL;
 extern const void * img_icon_close_data;
-const void * img_icon_send = NULL;
 extern const void * img_icon_send_data;
-const void * img_icon_send_large = NULL;
 extern const void * img_icon_send_large_data;
 
 /*----------------
@@ -202,6 +234,54 @@ void budgie_ui_init_gen(const char * asset_path)
      * Fonts
      *----------------*/
 
+    /* Targets: m5stack_cores3_lite */
+
+    #if BUDGIE_UI_CHECK_COMPILE_TARGET(BUDGIE_UI_TARGET_M5STACK_CORES3_LITE)
+    if (budgie_ui_check_target(BUDGIE_UI_TARGET_M5STACK_CORES3_LITE)) {
+        if (!font_title) {
+            /* font_title */
+            /* get font 'font_title' from a C array */
+            font_title = &font_title_m5stack_cores3_lite_data;
+
+        }
+        if (!font_status) {
+            /* font_status */
+            /* get font 'font_status' from a C array */
+            font_status = &font_status_m5stack_cores3_lite_data;
+
+        }
+        if (!font_body) {
+            /* font_body */
+            /* get font 'font_body' from a C array */
+            font_body = &font_body_m5stack_cores3_lite_data;
+
+        }
+        if (!font_bubble_title) {
+            /* font_bubble_title */
+            /* get font 'font_bubble_title' from a C array */
+            font_bubble_title = &font_bubble_title_m5stack_cores3_lite_data;
+
+        }
+        if (!font_bubble_text) {
+            /* font_bubble_text */
+            /* get font 'font_bubble_text' from a C array */
+            font_bubble_text = &font_bubble_text_m5stack_cores3_lite_data;
+
+        }
+        if (!font_key_digit) {
+            /* font_key_digit */
+            /* get font 'font_key_digit' from a C array */
+            font_key_digit = &font_key_digit_m5stack_cores3_lite_data;
+
+        }
+        if (!font_row_title) {
+            /* font_row_title */
+            /* get font 'font_row_title' from a C array */
+            font_row_title = &font_row_title_m5stack_cores3_lite_data;
+
+        }
+    }
+    #endif
     /* Targets: any */
 
     #if BUDGIE_UI_CHECK_COMPILE_TARGET(BUDGIE_UI_TARGET_ALL)
@@ -255,6 +335,107 @@ void budgie_ui_init_gen(const char * asset_path)
      * Images
      *----------------*/
 
+    /* Targets: m5stack_cores3_lite */
+    #if BUDGIE_UI_CHECK_COMPILE_TARGET(BUDGIE_UI_TARGET_M5STACK_CORES3_LITE)
+    if (budgie_ui_check_target(BUDGIE_UI_TARGET_M5STACK_CORES3_LITE)) {
+        /* img_wifi_0 */
+        if (!img_wifi_0) {
+            img_wifi_0 = &img_wifi_0_m5stack_cores3_lite_data;
+        }
+        /* img_wifi_1 */
+        if (!img_wifi_1) {
+            img_wifi_1 = &img_wifi_1_m5stack_cores3_lite_data;
+        }
+        /* img_wifi_2 */
+        if (!img_wifi_2) {
+            img_wifi_2 = &img_wifi_2_m5stack_cores3_lite_data;
+        }
+        /* img_wifi_3 */
+        if (!img_wifi_3) {
+            img_wifi_3 = &img_wifi_3_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_idle */
+        if (!img_budgie_idle) {
+            img_budgie_idle = &img_budgie_idle_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_listening */
+        if (!img_budgie_listening) {
+            img_budgie_listening = &img_budgie_listening_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_thinking */
+        if (!img_budgie_thinking) {
+            img_budgie_thinking = &img_budgie_thinking_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_talking */
+        if (!img_budgie_talking) {
+            img_budgie_talking = &img_budgie_talking_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_love */
+        if (!img_budgie_love) {
+            img_budgie_love = &img_budgie_love_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_wave */
+        if (!img_budgie_wave) {
+            img_budgie_wave = &img_budgie_wave_m5stack_cores3_lite_data;
+        }
+        /* img_budgie_avatar */
+        if (!img_budgie_avatar) {
+            img_budgie_avatar = &img_budgie_avatar_m5stack_cores3_lite_data;
+        }
+        /* img_icon_mic */
+        if (!img_icon_mic) {
+            img_icon_mic = &img_icon_mic_m5stack_cores3_lite_data;
+        }
+        /* img_icon_camera */
+        if (!img_icon_camera) {
+            img_icon_camera = &img_icon_camera_m5stack_cores3_lite_data;
+        }
+        /* img_icon_keyboard */
+        if (!img_icon_keyboard) {
+            img_icon_keyboard = &img_icon_keyboard_m5stack_cores3_lite_data;
+        }
+        /* img_icon_settings */
+        if (!img_icon_settings) {
+            img_icon_settings = &img_icon_settings_m5stack_cores3_lite_data;
+        }
+        /* img_icon_back */
+        if (!img_icon_back) {
+            img_icon_back = &img_icon_back_m5stack_cores3_lite_data;
+        }
+        /* img_icon_back_light */
+        if (!img_icon_back_light) {
+            img_icon_back_light = &img_icon_back_light_m5stack_cores3_lite_data;
+        }
+        /* img_icon_photo */
+        if (!img_icon_photo) {
+            img_icon_photo = &img_icon_photo_m5stack_cores3_lite_data;
+        }
+        /* img_icon_camera_small */
+        if (!img_icon_camera_small) {
+            img_icon_camera_small = &img_icon_camera_small_m5stack_cores3_lite_data;
+        }
+        /* img_icon_close_small */
+        if (!img_icon_close_small) {
+            img_icon_close_small = &img_icon_close_small_m5stack_cores3_lite_data;
+        }
+        /* img_icon_backspace */
+        if (!img_icon_backspace) {
+            img_icon_backspace = &img_icon_backspace_m5stack_cores3_lite_data;
+        }
+        /* img_icon_close */
+        if (!img_icon_close) {
+            img_icon_close = &img_icon_close_m5stack_cores3_lite_data;
+        }
+        /* img_icon_send */
+        if (!img_icon_send) {
+            img_icon_send = &img_icon_send_m5stack_cores3_lite_data;
+        }
+        /* img_icon_send_large */
+        if (!img_icon_send_large) {
+            img_icon_send_large = &img_icon_send_large_m5stack_cores3_lite_data;
+        }
+    }
+    #endif
     /* Targets: any */
     #if BUDGIE_UI_CHECK_COMPILE_TARGET(BUDGIE_UI_TARGET_ALL)
     if (budgie_ui_check_target(BUDGIE_UI_TARGET_ALL)) {
@@ -395,17 +576,17 @@ void budgie_ui_init_gen(const char * asset_path)
         lv_style_set_bg_color(&style_round_btn, COLOR_BTN_START);
         lv_style_set_bg_grad_color(&style_round_btn, COLOR_BTN_END);
         lv_style_set_bg_grad_dir(&style_round_btn, LV_GRAD_DIR_HOR);
-        lv_style_set_outline_width(&style_round_btn, 8);
+        lv_style_set_outline_width(&style_round_btn, BTN_HALO_W);
         lv_style_set_outline_pad(&style_round_btn, 0);
         lv_style_set_outline_color(&style_round_btn, COLOR_BTN_HALO);
         lv_style_set_outline_opa(&style_round_btn, 200);
-        lv_style_set_shadow_width(&style_round_btn, 24);
-        lv_style_set_shadow_offset_y(&style_round_btn, 6);
+        lv_style_set_shadow_width(&style_round_btn, BTN_SHADOW_W);
+        lv_style_set_shadow_offset_y(&style_round_btn, BTN_SHADOW_Y);
         lv_style_set_shadow_color(&style_round_btn, COLOR_BTN_START);
         lv_style_set_shadow_opa(&style_round_btn, 60);
         lv_style_set_opa(&style_round_btn_pressed, 220);
         lv_style_set_shadow_opa(&style_round_btn_pressed, 20);
-        lv_style_set_radius(&style_key, 14);
+        lv_style_set_radius(&style_key, KEY_RADIUS);
         lv_style_set_pad_all(&style_key, 0);
         lv_style_set_bg_opa(&style_key, 255);
         lv_style_set_bg_color(&style_key, COLOR_CARD);
@@ -415,7 +596,7 @@ void budgie_ui_init_gen(const char * asset_path)
         lv_style_set_outline_width(&style_key, 0);
         lv_style_set_bg_color(&style_key_pressed, COLOR_KEY_PRESSED);
         lv_style_set_bg_color(&style_key_fn, COLOR_KEY_FN);
-        lv_style_set_radius(&style_settings_card, 20);
+        lv_style_set_radius(&style_settings_card, CARD_RADIUS);
         lv_style_set_pad_all(&style_settings_card, 0);
         lv_style_set_bg_opa(&style_settings_card, 255);
         lv_style_set_bg_color(&style_settings_card, COLOR_CARD);
@@ -462,7 +643,7 @@ void budgie_ui_init_gen(const char * asset_path)
         lv_style_set_bg_opa(&style_slider_knob, 255);
         lv_style_set_bg_color(&style_slider_knob, lv_color_hex(0xffffff));
         lv_style_set_radius(&style_slider_knob, 999);
-        lv_style_set_pad_all(&style_slider_knob, 7);
+        lv_style_set_pad_all(&style_slider_knob, SLIDER_KNOB_PAD);
         lv_style_set_border_width(&style_slider_knob, 2);
         lv_style_set_border_color(&style_slider_knob, COLOR_BTN_START);
         lv_style_set_shadow_width(&style_slider_knob, 8);
@@ -617,7 +798,6 @@ void budgie_ui_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "img_wifi_1", img_wifi_1);
     lv_xml_register_image(NULL, "img_wifi_2", img_wifi_2);
     lv_xml_register_image(NULL, "img_wifi_3", img_wifi_3);
-    lv_xml_register_image(NULL, "img_battery_frame", img_battery_frame);
     lv_xml_register_image(NULL, "img_budgie_idle", img_budgie_idle);
     lv_xml_register_image(NULL, "img_budgie_listening", img_budgie_listening);
     lv_xml_register_image(NULL, "img_budgie_thinking", img_budgie_thinking);
@@ -638,6 +818,7 @@ void budgie_ui_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "img_icon_close", img_icon_close);
     lv_xml_register_image(NULL, "img_icon_send", img_icon_send);
     lv_xml_register_image(NULL, "img_icon_send_large", img_icon_send_large);
+    lv_xml_register_image(NULL, "img_battery_frame", img_battery_frame);
 #endif
 
 #if !defined(LV_USE_XML) || LV_USE_XML == 0

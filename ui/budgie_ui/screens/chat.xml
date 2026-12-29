@@ -2,9 +2,9 @@
 	<styles>
 		<style name="style_icon_btn" radius="999" pad_all="0" bg_opa="0" border_width="0" shadow_width="0" outline_width="0"/>
 		<style name="style_icon_btn_pressed" bg_opa="255" bg_color="#color_key_pressed"/>
-		<style name="style_card" radius="20" bg_opa="255" bg_color="#color_card" border_width="1" border_color="#color_bubble_border"/>
+		<style name="style_card" radius="#chat_card_radius" bg_opa="255" bg_color="#color_card" border_width="1" border_color="#color_bubble_border"/>
 		<style name="style_key_text" text_font="font_bubble_title" text_color="#color_text"/>
-		<style name="style_chat_input_w" width="392"/>
+		<style name="style_chat_input_w" width="#chat_input_w"/>
 		<style name="style_placeholder" text_color="#color_muted"/>
 		<style name="style_bar_cursor" bg_opa="0" border_side="left" border_width="2" border_color="#color_btn_start"/>
 	</styles>
@@ -15,39 +15,39 @@
 	<view style_bg_color="#color_bg" style_bg_opa="255" style_pad_all="0" scrollable="false">
 		<event_cb callback="chat_screen_load_cb" trigger="screen_load_start"/>
 
-		<lv_button name="back_btn" width="44" height="44" x="8" y="6" ext_click_area="6">
+		<lv_button name="back_btn" width="#back_btn_size" height="#back_btn_size" x="#back_btn_x" y="#back_btn_y" ext_click_area="6">
 			<style name="style_icon_btn"/>
 			<style name="style_icon_btn_pressed" selector="pressed"/>
 			<lv_image src="img_icon_back" align="center"/>
 			<screen_load_event screen="home" anim_type="move_right" duration="#screen_anim_ms"/>
 		</lv_button>
-		<lv_label text="Chat with Budgie" align="top_mid" y="16" style_text_font="font_status" style_text_color="#color_text"/>
+		<lv_label text="Chat with Budgie" align="top_mid" y="#header_title_y" style_text_font="font_status" style_text_color="#color_text"/>
 
-		<lv_obj name="response_card" x="16" y="60" width="448" height="132" scrollable="false"
-			style_pad_all="12" style_pad_column="12" style_layout="flex" style_flex_flow="row">
+		<lv_obj name="response_card" x="#chat_x" y="#chat_card_y" width="#chat_card_w" height="#chat_card_h" scrollable="false"
+			style_pad_all="#chat_card_pad" style_pad_column="#chat_card_gap" style_layout="flex" style_flex_flow="row">
 			<style name="style_card"/>
 			<lv_image src="img_budgie_avatar"/>
 			<lv_obj name="response_scroll" flex_grow="1" height="100%" scrollbar_mode="auto"
-				style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_top="4">
+				style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_top="#chat_text_pad_top">
 				<lv_label name="response" width="100%" long_mode="wrap"
 					text="Hi! Type your message on the keypad and tap Send. I'll answer here."
-					style_text_font="font_bubble_text" style_text_color="#color_text" style_text_line_space="4"/>
+					style_text_font="font_bubble_text" style_text_color="#color_text" style_text_line_space="#chat_line_space"/>
 			</lv_obj>
 		</lv_obj>
 
-		<lv_textarea name="chat_input" x="16" y="200" height="48" one_line="true" focused="true"
+		<lv_textarea name="chat_input" x="#chat_x" y="#chat_input_y" height="#chat_input_h" one_line="true" focused="true"
 			placeholder_text="Type a message..."
-			style_radius="24" style_bg_opa="255" style_bg_color="#color_card" style_border_width="1"
-			style_border_color="#color_bubble_border" style_pad_hor="18" style_pad_ver="12"
+			style_radius="#chat_input_radius" style_bg_opa="255" style_bg_color="#color_card" style_border_width="1"
+			style_border_color="#color_bubble_border" style_pad_hor="#chat_input_pad_hor" style_pad_ver="#chat_input_pad_ver"
 			style_text_font="font_bubble_text" style_text_color="#color_text">
 			<style name="style_chat_input_w"/>
 			<style name="style_placeholder" selector="textarea_placeholder"/>
 			<style name="style_bar_cursor" selector="cursor|focused"/>
 		</lv_textarea>
 
-		<lv_obj name="attach_slot" x="416" y="200" width="48" height="48" scrollable="false" clickable="false" overflow_visible="true" hidden="#camera_hidden"
+		<lv_obj name="attach_slot" x="#attach_x" y="#chat_input_y" width="#attach_size" height="#attach_size" scrollable="false" clickable="false" overflow_visible="true" hidden="#camera_hidden"
 			style_bg_opa="0" style_border_width="0" style_pad_all="0" style_radius="0">
-			<lv_button name="attach_btn" width="48" height="48" click_focusable="false"
+			<lv_button name="attach_btn" width="#attach_size" height="#attach_size" click_focusable="false"
 				style_outline_width="0" style_shadow_width="12" style_shadow_offset_y="3">
 				<style name="style_round_btn"/>
 				<style name="style_round_btn_pressed" selector="pressed"/>
@@ -59,13 +59,13 @@
 			</lv_button>
 		</lv_obj>
 
-		<lv_obj name="photo_tile" x="416" y="200" width="48" height="48" scrollable="false" clickable="false"
-			style_radius="14" style_border_width="0" style_pad_all="0"
+		<lv_obj name="photo_tile" x="#attach_x" y="#chat_input_y" width="#attach_size" height="#attach_size" scrollable="false" clickable="false"
+			style_radius="#photo_tile_radius" style_border_width="0" style_pad_all="0"
 			style_bg_opa="255" style_bg_color="#color_btn_start" style_bg_grad_color="#color_btn_end" style_bg_grad_dir="hor">
 			<bind_flag_if_eq subject="subject_chat_has_photo" flag="hidden" ref_value="0"/>
 			<lv_image name="photo_thumb" src="img_icon_photo" align="center"/>
 		</lv_obj>
-		<lv_button name="photo_remove_btn" x="450" y="192" width="22" height="22" ext_click_area="8" click_focusable="false"
+		<lv_button name="photo_remove_btn" x="#photo_remove_x" y="#photo_remove_y" width="#photo_remove_size" height="#photo_remove_size" ext_click_area="8" click_focusable="false"
 			style_radius="999" style_pad_all="0" style_bg_opa="255" style_bg_color="#color_text"
 			style_border_width="2" style_border_color="#color_bg" style_shadow_width="0" style_outline_width="0">
 			<bind_flag_if_eq subject="subject_chat_has_photo" flag="hidden" ref_value="0"/>
@@ -73,13 +73,13 @@
 			<subject_set_int_event subject="subject_chat_has_photo" value="0"/>
 		</lv_button>
 
-		<lv_obj name="keypad" x="12" y="256" width="456" height="212" scrollable="false"
-			style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_row="8" style_pad_column="8"
+		<lv_obj name="keypad" x="#keypad_x" y="#keypad_y" width="#keypad_w" height="#keypad_h" scrollable="false"
+			style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_row="#key_gap" style_pad_column="#key_gap"
 			style_layout="flex" style_flex_flow="row_wrap">
 			<t9_key digit="1" letters=".,?!"/>
 			<t9_key digit="2" letters="abc"/>
 			<t9_key digit="3" letters="def"/>
-			<lv_button name="backspace_key" click_focusable="false" width="108" height="47">
+			<lv_button name="backspace_key" click_focusable="false" width="#key_w" height="#key_h">
 				<style name="style_key"/>
 				<style name="style_key_fn"/>
 				<style name="style_key_pressed" selector="pressed"/>
@@ -91,7 +91,7 @@
 			<t9_key digit="4" letters="ghi"/>
 			<t9_key digit="5" letters="jkl"/>
 			<t9_key digit="6" letters="mno"/>
-			<lv_button name="case_key" click_focusable="false" width="108" height="47">
+			<lv_button name="case_key" click_focusable="false" width="#key_w" height="#key_h">
 				<style name="style_key"/>
 				<style name="style_key_fn"/>
 				<style name="style_key_pressed" selector="pressed"/>
@@ -104,7 +104,7 @@
 			<t9_key digit="7" letters="pqrs"/>
 			<t9_key digit="8" letters="tuv"/>
 			<t9_key digit="9" letters="wxyz"/>
-			<lv_button name="mode_key" click_focusable="false" width="108" height="47">
+			<lv_button name="mode_key" click_focusable="false" width="#key_w" height="#key_h">
 				<style name="style_key"/>
 				<style name="style_key_fn"/>
 				<style name="style_key_pressed" selector="pressed"/>
@@ -114,16 +114,16 @@
 				<event_cb callback="chat_mode_cb" trigger="clicked"/>
 			</lv_button>
 
-			<lv_button name="space_key" click_focusable="false" width="224" height="47">
+			<lv_button name="space_key" click_focusable="false" width="#key_space_w" height="#key_h">
 				<style name="style_key"/>
 				<style name="style_key_pressed" selector="pressed"/>
 				<lv_label text="space" align="center">
 					<style name="style_key_text"/>
 				</lv_label>
-				<lv_label text="0" align="top_right" x="-8" y="3" style_text_font="font_key_digit" style_text_color="#color_muted"/>
+				<lv_label text="0" align="top_right" x="#key_digit_x" y="#key_digit_y" style_text_font="font_key_digit" style_text_color="#color_muted"/>
 				<event_cb callback="chat_space_cb" trigger="clicked"/>
 			</lv_button>
-			<lv_button name="clear_key" click_focusable="false" width="108" height="47">
+			<lv_button name="clear_key" click_focusable="false" width="#key_w" height="#key_h">
 				<style name="style_key"/>
 				<style name="style_key_fn"/>
 				<style name="style_key_pressed" selector="pressed"/>
@@ -132,11 +132,11 @@
 				</lv_label>
 				<event_cb callback="chat_clear_cb" trigger="clicked"/>
 			</lv_button>
-			<lv_button name="send_key" click_focusable="false" width="108" height="47" style_radius="14" style_outline_width="0" style_shadow_width="12" style_shadow_offset_y="3">
+			<lv_button name="send_key" click_focusable="false" width="#key_w" height="#key_h" style_radius="#key_radius" style_outline_width="0" style_shadow_width="12" style_shadow_offset_y="3">
 				<style name="style_round_btn"/>
 				<style name="style_round_btn_pressed" selector="pressed"/>
 				<lv_obj width="content" height="content" align="center" clickable="false" scrollable="false"
-					style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="6"
+					style_bg_opa="0" style_border_width="0" style_pad_all="0" style_pad_column="#key_send_gap"
 					style_layout="flex" style_flex_flow="row" style_flex_cross_place="center">
 					<lv_label text="Send" style_text_font="font_bubble_title" style_text_color="0xffffff"/>
 					<lv_image src="img_icon_send"/>

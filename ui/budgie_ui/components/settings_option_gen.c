@@ -76,7 +76,7 @@ lv_obj_t * settings_option_create(lv_obj_t * parent, const char * text, lv_subje
         lv_obj_t * lv_button_0 = lv_button_create(parent);
         lv_obj_set_name_static(lv_button_0, "settings_option_#");
         lv_obj_set_flex_grow(lv_button_0, 1);
-        lv_obj_set_height(lv_button_0, 40);
+        lv_obj_set_height(lv_button_0, OPTION_H);
         lv_obj_set_flag(lv_button_0, LV_OBJ_FLAG_CLICK_FOCUSABLE, false);
 
         lv_obj_add_style(lv_button_0, &style_option, 0);

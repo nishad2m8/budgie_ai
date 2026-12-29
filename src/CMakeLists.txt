@@ -9,7 +9,7 @@ include("${BUDGIE_UI_DIR}/file_list_gen.cmake")    # Editor-generated sources
 # Application (board independent). PlatformIO builds this folder as "main".
 idf_component_register(
     SRCS "main.c" "app_ui.c" "assistant.c" "chat_history.c" "text_ascii.c"
-         "app_ui_reply.c" "app_ui_history.c"
+         "app_ui_reply.c" "app_ui_history.c" "app_ui_camera.c"
          ${LV_EDITOR_PROJECT_SOURCES}
     INCLUDE_DIRS "." "${BUDGIE_UI_DIR}" "${BUDGIE_UI_DIR}/src"
     REQUIRES board_api board

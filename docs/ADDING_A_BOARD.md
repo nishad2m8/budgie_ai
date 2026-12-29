@@ -17,7 +17,7 @@ boards/my_board/
     ├── CMakeLists.txt
     ├── idf_component.yml  # display / touch / codec driver components
     ├── board_pins.h       # every GPIO
-    └── board_core.c       # stubs for every function in board.h + board_audio.h
+    └── board_core.c       # stubs for every function in board.h, board_audio.h, board_camera.h
 ```
 
 In `sdkconfig.board`, set `CONFIG_PARTITION_TABLE_CUSTOM_FILENAME` to
@@ -46,10 +46,13 @@ board_upload.flash_size = 16MB
 | 3 | `board_buttons_start` | talk key starts listening, back key goes home |
 | 4 | `board_audio_*` | chirp plays, recording is transcribed, replies are spoken |
 | 5 | `board_power_read_battery`, `board_power_off` | battery icon, Settings → Power off |
+| 6 | `board_camera_*` (only with a camera) | live picture on the camera screen, a photo gets an answer |
 
 The Waveshare C6 board (`boards/waveshare_c6_amoled_216/board/`) is a complete
 example: QSPI AMOLED with a small LVGL port, I²C touch, ES8311/ES7210 through
 `esp_codec_dev`, a PMIC by registers, and `espressif/button` keys.
+The M5Stack CoreS3 Lite (`boards/m5stack_cores3_lite/board/`) is the example for
+a board with PSRAM, a camera and reset lines on an IO expander.
 
 Rules:
 - The display driver owns LVGL: it calls `lv_init()`, creates the

@@ -44,8 +44,8 @@
         <int name="origin_chat" value="1"/>
     </consts>
 
-    <consts if_target="esp_mosaico">
-        <bool name="camera_hidden" value="false" help="Camera buttons: shown on ESP-Mosaico (camera module)"/>
+    <consts if_target="esp_mosaico|m5stack_cores3_lite">
+        <bool name="camera_hidden" value="false" help="Camera buttons: shown on boards with a camera"/>
         <int name="screen_anim_ms" value="250" help="Screen slide (move) transitions"/>
         <int name="screen_fade_ms" value="200" help="Screen fade transitions"/>
     </consts>
@@ -53,6 +53,272 @@
         <bool name="camera_hidden" value="true" help="Camera buttons: hidden, this board has no camera"/>
         <int name="screen_anim_ms" value="0" help="No transitions: each frame is a full 480x480 redraw on the C6, so screens switch instantly"/>
         <int name="screen_fade_ms" value="0" help="No transitions (instant)"/>
+    </consts>
+
+    <!-- Layout sizes. The first matching block wins, so the plain block (480x480 boards) must stay last. -->
+    <consts if_target="m5stack_cores3_lite">
+        <!-- Shared -->
+        <int name="btn_halo_w" value="5"/>
+        <int name="btn_shadow_w" value="14"/>
+        <int name="btn_shadow_y" value="3"/>
+        <int name="key_radius" value="8"/>
+        <int name="card_radius" value="14"/>
+        <int name="slider_knob_pad" value="5"/>
+        <!-- Status bar -->
+        <int name="status_bar_h" value="36"/>
+        <int name="status_bar_pad" value="8"/>
+        <int name="status_gap" value="6"/>
+        <int name="wifi_w" value="21"/>
+        <int name="wifi_h" value="15"/>
+        <int name="status_divider_h" value="16"/>
+        <!-- Speech bubble (CoreS3 Lite: beside Budgie, tail points left) -->
+        <int name="bubble_w" value="190"/>
+        <int name="bubble_tail_x" value="3"/>
+        <int name="bubble_tail_y" value="20"/>
+        <int name="bubble_body_x" value="10"/>
+        <int name="bubble_body_y" value="0"/>
+        <int name="bubble_body_w" value="180"/>
+        <int name="bubble_radius" value="18"/>
+        <int name="bubble_pad_hor" value="8"/>
+        <int name="bubble_pad_ver" value="9"/>
+        <int name="bubble_pad_row" value="2"/>
+        <!-- Home -->
+        <int name="mic_live_w" value="9"/>
+        <int name="side_btn_size" value="44"/>
+        <int name="clear_btn_halo_w" value="3"/>
+        <int name="home_subtitle_y" value="38"/>
+        <int name="budgie_w" value="120"/>
+        <int name="budgie_h" value="117"/>
+        <int name="budgie_x" value="-96"/>
+        <int name="budgie_y" value="52"/>
+        <int name="home_bubble_x" value="55"/>
+        <int name="home_bubble_y" value="82"/>
+        <int name="clear_btn_size" value="30"/>
+        <int name="clear_btn_x" value="278"/>
+        <int name="clear_btn_y" value="68"/>
+        <int name="actions_y" value="168"/>
+        <int name="actions_pad" value="10"/>
+        <int name="actions_gap" value="32"/>
+        <int name="mic_btn_size" value="52"/>
+        <int name="mic_icon_size" value="26"/>
+        <int name="stop_size" value="16"/>
+        <int name="stop_radius" value="4"/>
+        <!-- Header (chat, settings, camera) -->
+        <int name="back_btn_size" value="32"/>
+        <int name="back_btn_x" value="4"/>
+        <int name="back_btn_y" value="1"/>
+        <int name="header_title_y" value="9"/>
+        <!-- Chat -->
+        <int name="chat_card_radius" value="12"/>
+        <int name="chat_input_w" value="270"/>
+        <int name="chat_x" value="8"/>
+        <int name="chat_card_y" value="34"/>
+        <int name="chat_card_w" value="304"/>
+        <int name="chat_card_h" value="44"/>
+        <int name="chat_card_pad" value="5"/>
+        <int name="chat_card_gap" value="8"/>
+        <int name="chat_text_pad_top" value="0"/>
+        <int name="chat_line_space" value="1"/>
+        <int name="chat_input_y" value="81"/>
+        <int name="chat_input_h" value="28"/>
+        <int name="chat_input_radius" value="14"/>
+        <int name="chat_input_pad_hor" value="12"/>
+        <int name="chat_input_pad_ver" value="5"/>
+        <int name="attach_x" value="284"/>
+        <int name="attach_size" value="28"/>
+        <int name="photo_tile_radius" value="8"/>
+        <int name="photo_remove_x" value="300"/>
+        <int name="photo_remove_y" value="74"/>
+        <int name="photo_remove_size" value="18"/>
+        <int name="keypad_x" value="8"/>
+        <int name="keypad_y" value="112"/>
+        <int name="keypad_w" value="304"/>
+        <int name="keypad_h" value="124"/>
+        <int name="key_gap" value="4"/>
+        <int name="key_w" value="73"/>
+        <int name="key_h" value="28"/>
+        <int name="key_space_w" value="150"/>
+        <int name="key_digit_x" value="-5"/>
+        <int name="key_digit_y" value="1"/>
+        <int name="key_send_gap" value="4"/>
+        <!-- Settings -->
+        <int name="pill_pad_hor" value="12"/>
+        <int name="pill_pad_ver" value="7"/>
+        <int name="support_pad_hor" value="12"/>
+        <int name="settings_list_y" value="34"/>
+        <int name="settings_list_h" value="206"/>
+        <int name="settings_pad_hor" value="8"/>
+        <int name="settings_pad_bottom" value="14"/>
+        <int name="settings_pad_row" value="6"/>
+        <int name="switch_w" value="42"/>
+        <int name="switch_h" value="24"/>
+        <int name="popup_w" value="250"/>
+        <int name="popup_radius" value="16"/>
+        <int name="popup_pad_hor" value="14"/>
+        <int name="popup_pad_top" value="8"/>
+        <int name="popup_pad_bottom" value="8"/>
+        <int name="popup_pad_row" value="2"/>
+        <int name="popup_text_gap" value="3"/>
+        <int name="support_qr_size" value="114"/>
+        <int name="popup_url_gap" value="2"/>
+        <int name="popup_btn_h" value="30"/>
+        <int name="popup_btn_gap" value="4"/>
+        <int name="row_pad_hor" value="12"/>
+        <int name="row_pad_ver" value="9"/>
+        <int name="choice_gap" value="6"/>
+        <int name="slider_pad_bottom" value="14"/>
+        <int name="slider_pad_row" value="10"/>
+        <int name="option_h" value="30"/>
+        <!-- Camera (CoreS3 Lite: buttons in a right-hand column, the rest centred in the free area) -->
+        <int name="cam_view_x" value="-36"/>
+        <int name="shutter_ring_w" value="3"/>
+        <int name="shutter_ring_pad" value="3"/>
+        <int name="cam_frame_size" value="140"/>
+        <int name="cam_frame_y" value="4"/>
+        <int name="cam_corner_len" value="22"/>
+        <int name="cam_corner_w" value="3"/>
+        <int name="cam_chip_y" value="38"/>
+        <int name="cam_hint_y" value="-6"/>
+        <int name="cam_btn_size" value="40"/>
+        <int name="cam_delete_x" value="124"/>
+        <int name="cam_delete_y" value="-28"/>
+        <int name="shutter_size" value="48"/>
+        <int name="shutter_x" value="124"/>
+        <int name="shutter_y" value="-96"/>
+        <int name="cam_send_x" value="124"/>
+        <int name="cam_send_y" value="-172"/>
+    </consts>
+    <consts>
+        <!-- Shared -->
+        <int name="btn_halo_w" value="8"/>
+        <int name="btn_shadow_w" value="24"/>
+        <int name="btn_shadow_y" value="6"/>
+        <int name="key_radius" value="14"/>
+        <int name="card_radius" value="20"/>
+        <int name="slider_knob_pad" value="7"/>
+        <!-- Status bar -->
+        <int name="status_bar_h" value="64"/>
+        <int name="status_bar_pad" value="20"/>
+        <int name="status_gap" value="12"/>
+        <int name="wifi_w" value="28"/>
+        <int name="wifi_h" value="20"/>
+        <int name="status_divider_h" value="26"/>
+        <!-- Speech bubble (CoreS3 Lite: beside Budgie, tail points left) -->
+        <int name="bubble_w" value="300"/>
+        <int name="bubble_tail_x" value="40"/>
+        <int name="bubble_tail_y" value="3"/>
+        <int name="bubble_body_x" value="0"/>
+        <int name="bubble_body_y" value="10"/>
+        <int name="bubble_body_w" value="300"/>
+        <int name="bubble_radius" value="32"/>
+        <int name="bubble_pad_hor" value="20"/>
+        <int name="bubble_pad_ver" value="14"/>
+        <int name="bubble_pad_row" value="4"/>
+        <!-- Home -->
+        <int name="mic_live_w" value="14"/>
+        <int name="side_btn_size" value="64"/>
+        <int name="clear_btn_halo_w" value="4"/>
+        <int name="home_subtitle_y" value="62"/>
+        <int name="budgie_w" value="229"/>
+        <int name="budgie_h" value="224"/>
+        <int name="budgie_x" value="-20"/>
+        <int name="budgie_y" value="104"/>
+        <int name="home_bubble_x" value="0"/>
+        <int name="home_bubble_y" value="238"/>
+        <int name="clear_btn_size" value="40"/>
+        <int name="clear_btn_x" value="142"/>
+        <int name="clear_btn_y" value="228"/>
+        <int name="actions_y" value="336"/>
+        <int name="actions_pad" value="16"/>
+        <int name="actions_gap" value="40"/>
+        <int name="mic_btn_size" value="84"/>
+        <int name="mic_icon_size" value="40"/>
+        <int name="stop_size" value="24"/>
+        <int name="stop_radius" value="6"/>
+        <!-- Header (chat, settings, camera) -->
+        <int name="back_btn_size" value="44"/>
+        <int name="back_btn_x" value="8"/>
+        <int name="back_btn_y" value="6"/>
+        <int name="header_title_y" value="16"/>
+        <!-- Chat -->
+        <int name="chat_card_radius" value="20"/>
+        <int name="chat_input_w" value="392"/>
+        <int name="chat_x" value="16"/>
+        <int name="chat_card_y" value="60"/>
+        <int name="chat_card_w" value="448"/>
+        <int name="chat_card_h" value="132"/>
+        <int name="chat_card_pad" value="12"/>
+        <int name="chat_card_gap" value="12"/>
+        <int name="chat_text_pad_top" value="4"/>
+        <int name="chat_line_space" value="4"/>
+        <int name="chat_input_y" value="200"/>
+        <int name="chat_input_h" value="48"/>
+        <int name="chat_input_radius" value="24"/>
+        <int name="chat_input_pad_hor" value="18"/>
+        <int name="chat_input_pad_ver" value="12"/>
+        <int name="attach_x" value="416"/>
+        <int name="attach_size" value="48"/>
+        <int name="photo_tile_radius" value="14"/>
+        <int name="photo_remove_x" value="450"/>
+        <int name="photo_remove_y" value="192"/>
+        <int name="photo_remove_size" value="22"/>
+        <int name="keypad_x" value="12"/>
+        <int name="keypad_y" value="256"/>
+        <int name="keypad_w" value="456"/>
+        <int name="keypad_h" value="212"/>
+        <int name="key_gap" value="8"/>
+        <int name="key_w" value="108"/>
+        <int name="key_h" value="47"/>
+        <int name="key_space_w" value="224"/>
+        <int name="key_digit_x" value="-8"/>
+        <int name="key_digit_y" value="3"/>
+        <int name="key_send_gap" value="6"/>
+        <!-- Settings -->
+        <int name="pill_pad_hor" value="16"/>
+        <int name="pill_pad_ver" value="10"/>
+        <int name="support_pad_hor" value="18"/>
+        <int name="settings_list_y" value="56"/>
+        <int name="settings_list_h" value="424"/>
+        <int name="settings_pad_hor" value="16"/>
+        <int name="settings_pad_bottom" value="24"/>
+        <int name="settings_pad_row" value="8"/>
+        <int name="switch_w" value="52"/>
+        <int name="switch_h" value="30"/>
+        <int name="popup_w" value="300"/>
+        <int name="popup_radius" value="24"/>
+        <int name="popup_pad_hor" value="24"/>
+        <int name="popup_pad_top" value="22"/>
+        <int name="popup_pad_bottom" value="20"/>
+        <int name="popup_pad_row" value="6"/>
+        <int name="popup_text_gap" value="10"/>
+        <int name="support_qr_size" value="180"/>
+        <int name="popup_url_gap" value="6"/>
+        <int name="popup_btn_h" value="44"/>
+        <int name="popup_btn_gap" value="12"/>
+        <int name="row_pad_hor" value="16"/>
+        <int name="row_pad_ver" value="14"/>
+        <int name="choice_gap" value="10"/>
+        <int name="slider_pad_bottom" value="20"/>
+        <int name="slider_pad_row" value="14"/>
+        <int name="option_h" value="40"/>
+        <!-- Camera (CoreS3 Lite: buttons in a right-hand column, the rest centred in the free area) -->
+        <int name="cam_view_x" value="0"/>
+        <int name="shutter_ring_w" value="4"/>
+        <int name="shutter_ring_pad" value="5"/>
+        <int name="cam_frame_size" value="216"/>
+        <int name="cam_frame_y" value="-36"/>
+        <int name="cam_corner_len" value="32"/>
+        <int name="cam_corner_w" value="4"/>
+        <int name="cam_chip_y" value="74"/>
+        <int name="cam_hint_y" value="-124"/>
+        <int name="cam_btn_size" value="60"/>
+        <int name="cam_delete_x" value="-132"/>
+        <int name="cam_delete_y" value="-42"/>
+        <int name="shutter_size" value="68"/>
+        <int name="shutter_x" value="0"/>
+        <int name="shutter_y" value="-38"/>
+        <int name="cam_send_x" value="132"/>
+        <int name="cam_send_y" value="-42"/>
     </consts>
 
     <subjects>
@@ -78,6 +344,32 @@
         <int name="subject_show_support" value="0" min_value="0" max_value="1" help="Settings: 1 while the support QR popup is open"/>
     </subjects>
 
+    <images if_target="m5stack_cores3_lite">
+        <data name="img_wifi_0" src_path="images/320x240/wifi_0.png" color_format="argb8888"/>
+        <data name="img_wifi_1" src_path="images/320x240/wifi_1.png" color_format="argb8888"/>
+        <data name="img_wifi_2" src_path="images/320x240/wifi_2.png" color_format="argb8888"/>
+        <data name="img_wifi_3" src_path="images/320x240/wifi_3.png" color_format="argb8888"/>
+        <data name="img_budgie_idle" src_path="images/320x240/budgie_idle.png" color_format="argb8888"/>
+        <data name="img_budgie_listening" src_path="images/320x240/budgie_listening.png" color_format="argb8888"/>
+        <data name="img_budgie_thinking" src_path="images/320x240/budgie_thinking.png" color_format="argb8888"/>
+        <data name="img_budgie_talking" src_path="images/320x240/budgie_talking.png" color_format="argb8888"/>
+        <data name="img_budgie_love" src_path="images/320x240/budgie_love.png" color_format="argb8888"/>
+        <data name="img_budgie_wave" src_path="images/320x240/budgie_wave.png" color_format="argb8888"/>
+        <data name="img_budgie_avatar" src_path="images/320x240/budgie_avatar.png" color_format="argb8888"/>
+        <data name="img_icon_mic" src_path="images/320x240/icon_mic.png" color_format="argb8888"/>
+        <data name="img_icon_camera" src_path="images/320x240/icon_camera.png" color_format="argb8888"/>
+        <data name="img_icon_keyboard" src_path="images/320x240/icon_keyboard.png" color_format="argb8888"/>
+        <data name="img_icon_settings" src_path="images/320x240/icon_settings.png" color_format="argb8888"/>
+        <data name="img_icon_back" src_path="images/320x240/icon_back.png" color_format="argb8888"/>
+        <data name="img_icon_back_light" src_path="images/320x240/icon_back_light.png" color_format="argb8888"/>
+        <data name="img_icon_photo" src_path="images/320x240/icon_photo.png" color_format="argb8888"/>
+        <data name="img_icon_camera_small" src_path="images/320x240/icon_camera_small.png" color_format="argb8888"/>
+        <data name="img_icon_close_small" src_path="images/320x240/icon_close_small.png" color_format="argb8888"/>
+        <data name="img_icon_backspace" src_path="images/320x240/icon_backspace.png" color_format="argb8888"/>
+        <data name="img_icon_close" src_path="images/320x240/icon_close.png" color_format="argb8888"/>
+        <data name="img_icon_send" src_path="images/320x240/icon_send.png" color_format="argb8888"/>
+        <data name="img_icon_send_large" src_path="images/320x240/icon_send_large.png" color_format="argb8888"/>
+    </images>
     <images>
         <data name="img_wifi_0" src_path="images/wifi_0.png" color_format="argb8888"/>
         <data name="img_wifi_1" src_path="images/wifi_1.png" color_format="argb8888"/>
@@ -106,6 +398,15 @@
         <data name="img_icon_send_large" src_path="images/icon_send_large.png" color_format="argb8888"/>
     </images>
 
+    <fonts if_target="m5stack_cores3_lite">
+        <bin name="font_title" src_path="fonts/Inter-700.ttf" size="20" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_status" src_path="fonts/Inter-500.ttf" size="14" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_body" src_path="fonts/Inter-400.ttf" size="12" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_bubble_title" src_path="fonts/Inter-700.ttf" size="15" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_bubble_text" src_path="fonts/Inter-400.ttf" size="12" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_key_digit" src_path="fonts/Inter-500.ttf" size="10" bpp="4" as_file="false" range="0x20-0x7f"/>
+        <bin name="font_row_title" src_path="fonts/Inter-500.ttf" size="14" bpp="4" as_file="false" range="0x20-0x7f"/>
+    </fonts>
     <fonts>
         <bin name="font_title" src_path="fonts/Inter-700.ttf" size="34" bpp="4" as_file="false" range="0x20-0x7f"/>
         <bin name="font_status" src_path="fonts/Inter-500.ttf" size="20" bpp="4" as_file="false" range="0x20-0x7f"/>
@@ -121,14 +422,14 @@
 
         <style name="style_round_btn" radius="999" pad_all="0" border_width="0"
             bg_opa="255" bg_color="#color_btn_start" bg_grad_color="#color_btn_end" bg_grad_dir="hor"
-            outline_width="8" outline_pad="0" outline_color="#color_btn_halo" outline_opa="200"
-            shadow_width="24" shadow_offset_y="6" shadow_color="#color_btn_start" shadow_opa="60"/>
+            outline_width="#btn_halo_w" outline_pad="0" outline_color="#color_btn_halo" outline_opa="200"
+            shadow_width="#btn_shadow_w" shadow_offset_y="#btn_shadow_y" shadow_color="#color_btn_start" shadow_opa="60"/>
         <style name="style_round_btn_pressed" opa="220" shadow_opa="20"/>
-        <style name="style_key" radius="14" pad_all="0" bg_opa="255" bg_color="#color_card"
+        <style name="style_key" radius="#key_radius" pad_all="0" bg_opa="255" bg_color="#color_card"
             border_width="1" border_color="#color_bubble_border" shadow_width="0" outline_width="0"/>
         <style name="style_key_pressed" bg_color="#color_key_pressed"/>
         <style name="style_key_fn" bg_color="#color_key_fn"/>
-        <style name="style_settings_card" radius="20" pad_all="0" bg_opa="255" bg_color="#color_card"
+        <style name="style_settings_card" radius="#card_radius" pad_all="0" bg_opa="255" bg_color="#color_card"
             border_width="1" border_color="#color_bubble_border" layout="flex" flex_flow="column"/>
         <style name="style_section_title" text_font="font_key_digit" text_color="#color_muted" text_letter_space="1" pad_left="8"/>
         <style name="style_row_divider" bg_opa="255" bg_color="#color_track" border_width="0" radius="0" pad_all="0"/>
@@ -138,7 +439,7 @@
             shadow_width="6" shadow_opa="50" shadow_color="#color_icon" shadow_offset_y="1"/>
         <style name="style_slider_track" bg_opa="255" bg_color="#color_track" radius="999" border_width="0" pad_all="0"/>
         <style name="style_slider_fill" bg_opa="255" bg_color="#color_btn_start" bg_grad_color="#color_btn_end" bg_grad_dir="hor" radius="999"/>
-        <style name="style_slider_knob" bg_opa="255" bg_color="0xffffff" radius="999" pad_all="7"
+        <style name="style_slider_knob" bg_opa="255" bg_color="0xffffff" radius="999" pad_all="#slider_knob_pad"
             border_width="2" border_color="#color_btn_start" shadow_width="8" shadow_opa="50" shadow_color="#color_btn_start"/>
         <style name="style_round_btn_disabled" bg_color="#color_disabled" bg_grad_color="#color_disabled" shadow_opa="0" outline_opa="60" opa="160"/>
     </styles>

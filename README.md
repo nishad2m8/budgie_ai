@@ -5,20 +5,37 @@
 A voice and text chat assistant for ESP32 boards. It uses an
 OpenAI-compatible API. **Only tested with the Groq API.**
 
+## Tested models
+
+Tested with [Groq](https://console.groq.com). On the setup page, choose
+**Groq** as the provider, then enter:
+
+| Setting | Value |
+| --- | --- |
+| Base URL | `https://api.groq.com/openai/v1` |
+| Model | `openai/gpt-oss-20b` |
+| Vision model (camera) | `qwen/qwen3.8-27b` |
+| Speech-to-text | `whisper-large-v3-turbo` |
+| Text-to-speech | `canopylabs/orpheus-v1-english` |
+| Voice | `hannah` (female) |
+| Max reply tokens | `1000` |
+
 ## Supported boards
 
 🛍️ = affiliate link
 
 | Board | Env name | Screen |
 | --- | --- | --- |
-| [🛍️ Waveshare ESP32-C6-Touch-AMOLED-2.16 ](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm?&aff_id=104576) | `waveshare_c6_amoled_216` | 480 × 480 touch |
+| [🛍️ Waveshare ESP32-C6-Touch-AMOLED-2.16 ](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm?&aff_id=104576) | `waveshare_c6_amoled_216` | 480×480 touch |
+| M5Stack CoreS3 Lite | `m5stack_cores3_lite` | 320×240 touch, camera |
 
 To add another board, see [docs/ADDING_A_BOARD.md](docs/ADDING_A_BOARD.md).
 
 ## Build and flash
 
 ```sh
-pio run                # build
+pio run                # build the default board (Waveshare)
+pio run -e m5stack_cores3_lite   # build another board by its env name
 pio run -t upload      # flash over USB-C
 pio device monitor     # logs
 ```
@@ -30,9 +47,14 @@ is on your network, the page is at **http://budgie.local**.
 
 ## Controls
 
+Click your board to show its controls.
+
+<details>
+<summary><b>Waveshare ESP32-C6-Touch-AMOLED-2.16</b></summary>
+
 | Input | Action |
 | --- | --- |
-| Mic button on screen | Tap to listen, tap again to send |
+| Mic button on screen | Tap to listen, tap to stop, tap again to send |
 | **BOOT** | Hold to talk, release to send |
 | **PWR** short press | Wake the screen, stop, go home |
 | **PWR** hold 4 s | Power off |
@@ -40,6 +62,26 @@ is on your network, the page is at **http://budgie.local**.
 
 Voice recordings are up to 8 seconds. If flashing fails, hold **BOOT** while
 plugging in USB.
+
+</details>
+
+<details>
+<summary><b>M5Stack CoreS3 Lite</b></summary>
+
+| Input | Action |
+| --- | --- |
+| Mic button on screen | Tap to listen, tap to stop, tap again to send |
+| Camera button on screen | Take a photo and ask about it |
+| **PWR** short press | Wake the screen, stop, go home |
+| **PWR** hold 4 s | Power off |
+| **PWR** while off | Power on |
+| **RST** | Restart the board |
+
+This board has no talk key, so use the mic button on the screen. Voice
+recordings are up to 20 seconds. If flashing fails, hold **RST** for about
+3 seconds until the green light turns on, then flash again.
+
+</details>
 
 ## Edit the UI
 

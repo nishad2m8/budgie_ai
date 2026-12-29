@@ -12,7 +12,7 @@
 	</previews>
 
 	<view extends="lv_obj" width="100%" height="content" scrollable="false"
-		style_bg_opa="0" style_border_width="0" style_radius="0" style_pad_hor="16" style_pad_top="14" style_pad_bottom="20" style_pad_row="14"
+		style_bg_opa="0" style_border_width="0" style_radius="0" style_pad_hor="#row_pad_hor" style_pad_top="#row_pad_ver" style_pad_bottom="#slider_pad_bottom" style_pad_row="#slider_pad_row"
 		style_layout="flex" style_flex_flow="column">
 		<lv_obj name="header" width="100%" height="content" scrollable="false" clickable="false"
 			style_bg_opa="0" style_border_width="0" style_pad_all="0" style_layout="flex" style_flex_flow="row">

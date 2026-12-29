@@ -5,6 +5,7 @@
 #   boards/<BOARD>/board/          the "board" component (implements board.h)
 #   boards/<BOARD>/sdkconfig.board board Kconfig values (target, flash, memory)
 #   boards/<BOARD>/partitions.csv  partition table
+#   boards/<BOARD>/dependencies.lock  driver versions (written by the build)
 # and selects the LVGL Pro target of the same name in ui/budgie_ui/project.xml
 # (override with -DBUDGIE_UI_TARGET=<target name>).
 cmake_minimum_required(VERSION 3.16)
@@ -23,6 +24,9 @@ list(APPEND EXTRA_COMPONENT_DIRS "${BOARD_DIR}")
 set(SDKCONFIG_DEFAULTS "${CMAKE_CURRENT_LIST_DIR}/sdkconfig.defaults;${BOARD_DIR}/sdkconfig.board")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+# Boards use different drivers and chips, so each keeps its own component versions
+idf_build_set_property(DEPENDENCIES_LOCK "${BOARD_DIR}/dependencies.lock")
 
 # Compile only this board's UI target (views, styles and assets of other targets are left out)
 if(NOT BUDGIE_UI_TARGET)

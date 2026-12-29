@@ -80,9 +80,9 @@ lv_obj_t * status_bar_create(lv_obj_t * parent, const char * title)
         lv_obj_t * lv_obj_0 = lv_obj_create(parent);
         lv_obj_set_name_static(lv_obj_0, "status_bar_#");
         lv_obj_set_width(lv_obj_0, lv_pct(100));
-        lv_obj_set_height(lv_obj_0, 64);
+        lv_obj_set_height(lv_obj_0, STATUS_BAR_H);
         lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
-        lv_obj_set_style_pad_hor(lv_obj_0, 20, 0);
+        lv_obj_set_style_pad_hor(lv_obj_0, STATUS_BAR_PAD, 0);
 
         lv_obj_add_style(lv_obj_0, &style_clear, 0);
         lv_obj_t * left = lv_obj_create(lv_obj_0);
@@ -90,14 +90,14 @@ lv_obj_t * status_bar_create(lv_obj_t * parent, const char * title)
         lv_obj_set_width(left, LV_SIZE_CONTENT);
         lv_obj_set_height(left, LV_SIZE_CONTENT);
         lv_obj_set_align(left, LV_ALIGN_LEFT_MID);
-        lv_obj_set_style_pad_column(left, 12, 0);
+        lv_obj_set_style_pad_column(left, STATUS_GAP, 0);
         lv_obj_set_flag(left, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_add_style(left, &style_clear, 0);
         lv_obj_add_style(left, &style_row, 0);
         lv_obj_t * wifi = lv_obj_create(left);
         lv_obj_set_name(wifi, "wifi");
-        lv_obj_set_width(wifi, 28);
-        lv_obj_set_height(wifi, 20);
+        lv_obj_set_width(wifi, WIFI_W);
+        lv_obj_set_height(wifi, WIFI_H);
         lv_obj_set_flag(wifi, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_flag(wifi, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_add_style(wifi, &style_clear, 0);
@@ -119,7 +119,7 @@ lv_obj_t * status_bar_create(lv_obj_t * parent, const char * title)
 
         lv_obj_t * lv_obj_1 = lv_obj_create(left);
         lv_obj_set_width(lv_obj_1, 1);
-        lv_obj_set_height(lv_obj_1, 26);
+        lv_obj_set_height(lv_obj_1, STATUS_DIVIDER_H);
         lv_obj_set_style_bg_opa(lv_obj_1, 255, 0);
         lv_obj_set_style_bg_color(lv_obj_1, COLOR_DIVIDER, 0);
         lv_obj_set_style_border_width(lv_obj_1, 0, 0);
@@ -149,7 +149,7 @@ lv_obj_t * status_bar_create(lv_obj_t * parent, const char * title)
         lv_obj_set_width(right, LV_SIZE_CONTENT);
         lv_obj_set_height(right, LV_SIZE_CONTENT);
         lv_obj_set_align(right, LV_ALIGN_RIGHT_MID);
-        lv_obj_set_style_pad_column(right, 12, 0);
+        lv_obj_set_style_pad_column(right, STATUS_GAP, 0);
         lv_obj_set_flag(right, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_add_style(right, &style_clear, 0);
         lv_obj_add_style(right, &style_row, 0);
@@ -185,7 +185,7 @@ lv_obj_t * status_bar_create(lv_obj_t * parent, const char * title)
 
         lv_obj_t * lv_obj_2 = lv_obj_create(right);
         lv_obj_set_width(lv_obj_2, 1);
-        lv_obj_set_height(lv_obj_2, 26);
+        lv_obj_set_height(lv_obj_2, STATUS_DIVIDER_H);
         lv_obj_set_style_bg_opa(lv_obj_2, 255, 0);
         lv_obj_set_style_bg_color(lv_obj_2, COLOR_DIVIDER, 0);
         lv_obj_set_style_border_width(lv_obj_2, 0, 0);

@@ -67,8 +67,8 @@ lv_obj_t * settings_create(void)
         lv_style_set_text_font(&style_info_value, font_row_title);
         lv_style_set_text_color(&style_info_value, COLOR_MUTED);
         lv_style_set_radius(&style_danger_btn, 999);
-        lv_style_set_pad_hor(&style_danger_btn, 16);
-        lv_style_set_pad_ver(&style_danger_btn, 10);
+        lv_style_set_pad_hor(&style_danger_btn, PILL_PAD_HOR);
+        lv_style_set_pad_ver(&style_danger_btn, PILL_PAD_VER);
         lv_style_set_bg_opa(&style_danger_btn, 255);
         lv_style_set_bg_color(&style_danger_btn, COLOR_CARD);
         lv_style_set_border_width(&style_danger_btn, 1);
@@ -81,8 +81,8 @@ lv_obj_t * settings_create(void)
         lv_style_set_border_color(&style_danger_btn_disabled, COLOR_TRACK);
         lv_style_set_text_color(&style_danger_btn_disabled, COLOR_MUTED);
         lv_style_set_radius(&style_support_btn, 999);
-        lv_style_set_pad_hor(&style_support_btn, 18);
-        lv_style_set_pad_ver(&style_support_btn, 10);
+        lv_style_set_pad_hor(&style_support_btn, SUPPORT_PAD_HOR);
+        lv_style_set_pad_ver(&style_support_btn, PILL_PAD_VER);
         lv_style_set_border_width(&style_support_btn, 0);
         lv_style_set_outline_width(&style_support_btn, 0);
         lv_style_set_bg_opa(&style_support_btn, 255);
@@ -115,10 +115,10 @@ lv_obj_t * settings_create(void)
 
         lv_obj_t * back_btn = lv_button_create(lv_obj_0);
         lv_obj_set_name(back_btn, "back_btn");
-        lv_obj_set_width(back_btn, 44);
-        lv_obj_set_height(back_btn, 44);
-        lv_obj_set_x(back_btn, 8);
-        lv_obj_set_y(back_btn, 6);
+        lv_obj_set_width(back_btn, BACK_BTN_SIZE);
+        lv_obj_set_height(back_btn, BACK_BTN_SIZE);
+        lv_obj_set_x(back_btn, BACK_BTN_X);
+        lv_obj_set_y(back_btn, BACK_BTN_Y);
         lv_obj_set_ext_click_area(back_btn, 6);
         lv_obj_add_style(back_btn, &style_icon_btn, 0);
         lv_obj_add_style(back_btn, &style_icon_btn_pressed, LV_STATE_PRESSED);
@@ -132,23 +132,23 @@ lv_obj_t * settings_create(void)
         lv_obj_t * lv_label_0 = lv_label_create(lv_obj_0);
         lv_label_set_text(lv_label_0, "Settings");
         lv_obj_set_align(lv_label_0, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(lv_label_0, 16);
+        lv_obj_set_y(lv_label_0, HEADER_TITLE_Y);
         lv_obj_set_style_text_font(lv_label_0, font_status, 0);
         lv_obj_set_style_text_color(lv_label_0, COLOR_TEXT, 0);
 
         lv_obj_t * list = lv_obj_create(lv_obj_0);
         lv_obj_set_name(list, "list");
-        lv_obj_set_y(list, 56);
+        lv_obj_set_y(list, SETTINGS_LIST_Y);
         lv_obj_set_width(list, lv_pct(100));
-        lv_obj_set_height(list, 424);
+        lv_obj_set_height(list, SETTINGS_LIST_H);
         lv_obj_set_scrollbar_mode(list, LV_SCROLLBAR_MODE_AUTO);
         lv_obj_set_style_bg_opa(list, 0, 0);
         lv_obj_set_style_border_width(list, 0, 0);
         lv_obj_set_style_radius(list, 0, 0);
-        lv_obj_set_style_pad_hor(list, 16, 0);
+        lv_obj_set_style_pad_hor(list, SETTINGS_PAD_HOR, 0);
         lv_obj_set_style_pad_top(list, 4, 0);
-        lv_obj_set_style_pad_bottom(list, 24, 0);
-        lv_obj_set_style_pad_row(list, 8, 0);
+        lv_obj_set_style_pad_bottom(list, SETTINGS_PAD_BOTTOM, 0);
+        lv_obj_set_style_pad_row(list, SETTINGS_PAD_ROW, 0);
         lv_obj_set_style_layout(list, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(list, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_t * lv_label_1 = lv_label_create(list);
@@ -171,8 +171,8 @@ lv_obj_t * settings_create(void)
 
         lv_obj_t * settings_row_0 = settings_row_create(sound_card, "Chirp sounds", "Little bird sounds on taps and replies");
         lv_obj_t * lv_switch_0 = lv_switch_create(settings_row_0);
-        lv_obj_set_width(lv_switch_0, 52);
-        lv_obj_set_height(lv_switch_0, 30);
+        lv_obj_set_width(lv_switch_0, SWITCH_W);
+        lv_obj_set_height(lv_switch_0, SWITCH_H);
         lv_obj_bind_checked(lv_switch_0, &subject_chirps);
         lv_obj_add_style(lv_switch_0, &style_switch_track, LV_PART_MAIN);
         lv_obj_add_style(lv_switch_0, &style_switch_on, LV_PART_INDICATOR | LV_STATE_CHECKED);
@@ -228,8 +228,8 @@ lv_obj_t * settings_create(void)
         lv_obj_add_style(assistant_card, &style_settings_card, 0);
         lv_obj_t * settings_row_1 = settings_row_create(assistant_card, "Kid-safe answers", "Simpler, family-friendly replies");
         lv_obj_t * lv_switch_1 = lv_switch_create(settings_row_1);
-        lv_obj_set_width(lv_switch_1, 52);
-        lv_obj_set_height(lv_switch_1, 30);
+        lv_obj_set_width(lv_switch_1, SWITCH_W);
+        lv_obj_set_height(lv_switch_1, SWITCH_H);
         lv_obj_bind_checked(lv_switch_1, &subject_kid_safe);
         lv_obj_add_style(lv_switch_1, &style_switch_track, LV_PART_MAIN);
         lv_obj_add_style(lv_switch_1, &style_switch_on, LV_PART_INDICATOR | LV_STATE_CHECKED);
@@ -374,18 +374,18 @@ lv_obj_t * settings_create(void)
         lv_obj_add_subject_set_int_event(support_overlay, &subject_show_support, LV_EVENT_CLICKED, 0);
         lv_obj_t * support_popup = lv_obj_create(support_overlay);
         lv_obj_set_name(support_popup, "support_popup");
-        lv_obj_set_width(support_popup, 300);
+        lv_obj_set_width(support_popup, POPUP_W);
         lv_obj_set_height(support_popup, LV_SIZE_CONTENT);
         lv_obj_set_align(support_popup, LV_ALIGN_CENTER);
         lv_obj_set_flag(support_popup, LV_OBJ_FLAG_SCROLLABLE, false);
-        lv_obj_set_style_radius(support_popup, 24, 0);
+        lv_obj_set_style_radius(support_popup, POPUP_RADIUS, 0);
         lv_obj_set_style_bg_opa(support_popup, 255, 0);
         lv_obj_set_style_bg_color(support_popup, COLOR_CARD, 0);
         lv_obj_set_style_border_width(support_popup, 0, 0);
-        lv_obj_set_style_pad_hor(support_popup, 24, 0);
-        lv_obj_set_style_pad_top(support_popup, 22, 0);
-        lv_obj_set_style_pad_bottom(support_popup, 20, 0);
-        lv_obj_set_style_pad_row(support_popup, 6, 0);
+        lv_obj_set_style_pad_hor(support_popup, POPUP_PAD_HOR, 0);
+        lv_obj_set_style_pad_top(support_popup, POPUP_PAD_TOP, 0);
+        lv_obj_set_style_pad_bottom(support_popup, POPUP_PAD_BOTTOM, 0);
+        lv_obj_set_style_pad_row(support_popup, POPUP_PAD_ROW, 0);
         lv_obj_set_style_shadow_width(support_popup, 40, 0);
         lv_obj_set_style_shadow_opa(support_popup, 80, 0);
         lv_obj_set_style_shadow_color(support_popup, COLOR_TEXT, 0);
@@ -402,11 +402,11 @@ lv_obj_t * settings_create(void)
         lv_label_set_text(lv_label_13, "Scan to buy me a coffee");
         lv_obj_set_style_text_font(lv_label_13, font_body, 0);
         lv_obj_set_style_text_color(lv_label_13, COLOR_MUTED, 0);
-        lv_obj_set_style_margin_bottom(lv_label_13, 10, 0);
+        lv_obj_set_style_margin_bottom(lv_label_13, POPUP_TEXT_GAP, 0);
 
         lv_obj_t * support_qr = lv_qrcode_create(support_popup);
         lv_obj_set_name(support_qr, "support_qr");
-        lv_qrcode_set_size(support_qr, 180);
+        lv_qrcode_set_size(support_qr, SUPPORT_QR_SIZE);
         lv_qrcode_set_quiet_zone(support_qr, true);
         lv_qrcode_set_dark_color(support_qr, COLOR_TEXT);
         lv_qrcode_set_light_color(support_qr, lv_color_hex(0xffffff));
@@ -416,14 +416,14 @@ lv_obj_t * settings_create(void)
         lv_label_set_text(lv_label_14, "buymeacoffee.com/nishad2m8");
         lv_obj_set_style_text_font(lv_label_14, font_key_digit, 0);
         lv_obj_set_style_text_color(lv_label_14, COLOR_MUTED, 0);
-        lv_obj_set_style_margin_top(lv_label_14, 6, 0);
+        lv_obj_set_style_margin_top(lv_label_14, POPUP_URL_GAP, 0);
 
         lv_obj_t * support_close_btn = lv_button_create(support_popup);
         lv_obj_set_name(support_close_btn, "support_close_btn");
         lv_obj_set_width(support_close_btn, lv_pct(100));
-        lv_obj_set_height(support_close_btn, 44);
+        lv_obj_set_height(support_close_btn, POPUP_BTN_H);
         lv_obj_set_flag(support_close_btn, LV_OBJ_FLAG_CLICK_FOCUSABLE, false);
-        lv_obj_set_style_margin_top(support_close_btn, 12, 0);
+        lv_obj_set_style_margin_top(support_close_btn, POPUP_BTN_GAP, 0);
         lv_obj_add_style(support_close_btn, &style_support_btn, 0);
         lv_obj_add_style(support_close_btn, &style_support_btn_pressed, LV_STATE_PRESSED);
         lv_obj_t * lv_label_15 = lv_label_create(support_close_btn);

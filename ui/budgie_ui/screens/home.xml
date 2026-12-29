@@ -1,17 +1,17 @@
 <screen permanent="true">
 	<styles>
-		<style name="style_mic_live" outline_width="14" outline_color="#color_btn_end" outline_opa="110" />
+		<style name="style_mic_live" outline_width="#mic_live_w" outline_color="#color_btn_end" outline_opa="110" />
 		<style
 			name="style_clear_btn"
 			bg_color="#color_danger"
 			bg_grad_color="#color_danger"
-			outline_width="4"
+			outline_width="#clear_btn_halo_w"
 			outline_color="#color_danger_halo"
 			shadow_width="12"
 			shadow_offset_y="3"
 			shadow_color="#color_danger"
 		/>
-		<style name="style_side_btn" width="64" height="64" />
+		<style name="style_side_btn" width="#side_btn_size" height="#side_btn_size" />
 	</styles>
 	<styles if_target="waveshare_c6_amoled_216">
 		<style name="style_side_btn" width="84" height="84" />
@@ -20,15 +20,15 @@
 	<view style_bg_color="#color_bg" style_bg_opa="255" style_pad_all="0" scrollable="false">
 		<status_bar align="top_mid" />
 
-		<lv_label name="subtitle_label" text="Personal AI Assistant" align="top_mid" y="62" style_text_font="font_body" style_text_color="#color_muted" />
+		<lv_label name="subtitle_label" text="Personal AI Assistant" align="top_mid" y="#home_subtitle_y" style_text_font="font_body" style_text_color="#color_muted" />
 
 		<lv_obj
 			name="budgie_mode_poses"
-			width="229"
-			height="224"
+			width="#budgie_w"
+			height="#budgie_h"
 			align="top_mid"
-			x="-20"
-			y="104"
+			x="#budgie_x"
+			y="#budgie_y"
 			clickable="true"
 			scrollable="false"
 			style_bg_opa="0"
@@ -56,11 +56,11 @@
 		</lv_obj>
 		<lv_obj
 			name="budgie_extra_poses"
-			width="229"
-			height="224"
+			width="#budgie_w"
+			height="#budgie_h"
 			align="top_mid"
-			x="-20"
-			y="104"
+			x="#budgie_x"
+			y="#budgie_y"
 			clickable="true"
 			scrollable="false"
 			style_bg_opa="0"
@@ -90,7 +90,8 @@
 		<speech_bubble
 			name="bubble_idle"
 			align="top_mid"
-			y="238"
+			x="#home_bubble_x"
+			y="#home_bubble_y"
 			title="Hi! I'm Budgie."
 			text="How can I help you today?"
 		>
@@ -99,7 +100,8 @@
 		<speech_bubble
 			name="bubble_listening"
 			align="top_mid"
-			y="238"
+			x="#home_bubble_x"
+			y="#home_bubble_y"
 			title="I'm listening..."
 			text="Go ahead, ask me anything."
 		>
@@ -108,7 +110,8 @@
 		<speech_bubble
 			name="bubble_thinking"
 			align="top_mid"
-			y="238"
+			x="#home_bubble_x"
+			y="#home_bubble_y"
 			title="Hmm, let me think..."
 			text="One moment please."
 		>
@@ -117,16 +120,17 @@
 		<speech_bubble
 			name="bubble_talking"
 			align="top_mid"
-			y="238"
+			x="#home_bubble_x"
+			y="#home_bubble_y"
 			title="Here's what I think!"
 			text="Tap the mic to ask more."
 		>
 			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_talking" />
 		</speech_bubble>
-		<speech_bubble name="bubble_recorded" align="top_mid" y="238" title="Got it!" text="Tap to send">
+		<speech_bubble name="bubble_recorded" align="top_mid" x="#home_bubble_x" y="#home_bubble_y" title="Got it!" text="Tap to send">
 			<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_recorded" />
 		</speech_bubble>
-		<lv_button name="clear_btn" width="40" height="40" x="142" y="228" ext_click_area="6">
+		<lv_button name="clear_btn" width="#clear_btn_size" height="#clear_btn_size" x="#clear_btn_x" y="#clear_btn_y" ext_click_area="6">
 			<style name="style_round_btn" />
 			<style name="style_clear_btn" />
 			<style name="style_round_btn_pressed" selector="pressed" />
@@ -140,15 +144,15 @@
 			width="content"
 			height="content"
 			align="top_mid"
-			y="336"
+			y="#actions_y"
 			scrollable="false"
 			style_bg_opa="0"
 			style_border_width="0"
-			style_pad_all="16"
+			style_pad_all="#actions_pad"
 			style_layout="flex"
 			style_flex_flow="row"
 			style_flex_cross_place="center"
-			style_pad_column="40"
+			style_pad_column="#actions_gap"
 		>
 			<lv_button name="keyboard_btn">
 				<style name="style_round_btn" />
@@ -157,14 +161,14 @@
 				<lv_image src="img_icon_keyboard" align="center" />
 				<screen_load_event screen="chat" anim_type="move_left" duration="#screen_anim_ms" />
 			</lv_button>
-			<lv_button name="mic_btn" width="84" height="84">
+			<lv_button name="mic_btn" width="#mic_btn_size" height="#mic_btn_size">
 				<style name="style_round_btn" />
 				<style name="style_round_btn_pressed" selector="pressed" />
 				<bind_style name="style_mic_live" subject="subject_budgie_mode" ref_value="#mode_listening" />
 				<lv_obj
 					name="mic_icon"
-					width="40"
-					height="40"
+					width="#mic_icon_size"
+					height="#mic_icon_size"
 					align="center"
 					clickable="false"
 					scrollable="false"
@@ -183,21 +187,21 @@
 				</lv_image>
 				<lv_obj
 					name="stop"
-					width="24"
-					height="24"
+					width="#stop_size"
+					height="#stop_size"
 					align="center"
 					clickable="false"
 					scrollable="false"
 					style_bg_opa="255"
 					style_bg_color="0xffffff"
 					style_border_width="0"
-					style_radius="6"
+					style_radius="#stop_radius"
 				>
 					<bind_flag_if_not_eq subject="subject_budgie_mode" flag="hidden" ref_value="#mode_listening" />
 				</lv_obj>
 				<event_cb callback="home_mic_cb" trigger="clicked" />
 			</lv_button>
-			<lv_button name="camera_btn" width="64" height="64" hidden="#camera_hidden">
+			<lv_button name="camera_btn" width="#side_btn_size" height="#side_btn_size" hidden="#camera_hidden">
 				<style name="style_round_btn" />
 				<style name="style_round_btn_pressed" selector="pressed" />
 				<lv_image src="img_icon_camera" align="center" />

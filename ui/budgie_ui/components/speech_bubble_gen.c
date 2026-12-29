@@ -57,7 +57,7 @@ lv_obj_t * speech_bubble_create(lv_obj_t * parent, const char * title, const cha
     if (budgie_ui_check_target(BUDGIE_UI_TARGET_ALL)) {
         lv_obj_t * lv_obj_0 = lv_obj_create(parent);
         lv_obj_set_name_static(lv_obj_0, "speech_bubble_#");
-        lv_obj_set_width(lv_obj_0, 300);
+        lv_obj_set_width(lv_obj_0, BUBBLE_W);
         lv_obj_set_height(lv_obj_0, LV_SIZE_CONTENT);
         lv_obj_set_flag(lv_obj_0, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_style_bg_opa(lv_obj_0, 0, 0);
@@ -70,8 +70,8 @@ lv_obj_t * speech_bubble_create(lv_obj_t * parent, const char * title, const cha
         lv_obj_set_width(tail, 14);
         lv_obj_set_height(tail, 14);
         lv_obj_set_align(tail, LV_ALIGN_TOP_LEFT);
-        lv_obj_set_x(tail, 40);
-        lv_obj_set_y(tail, 3);
+        lv_obj_set_x(tail, BUBBLE_TAIL_X);
+        lv_obj_set_y(tail, BUBBLE_TAIL_Y);
         lv_obj_set_flag(tail, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_flag(tail, LV_OBJ_FLAG_CLICKABLE, false);
         lv_obj_set_style_radius(tail, 2, 0);
@@ -82,15 +82,16 @@ lv_obj_t * speech_bubble_create(lv_obj_t * parent, const char * title, const cha
 
         lv_obj_t * body = lv_obj_create(lv_obj_0);
         lv_obj_set_name(body, "body");
-        lv_obj_set_y(body, 10);
-        lv_obj_set_width(body, lv_pct(100));
+        lv_obj_set_x(body, BUBBLE_BODY_X);
+        lv_obj_set_y(body, BUBBLE_BODY_Y);
+        lv_obj_set_width(body, BUBBLE_BODY_W);
         lv_obj_set_height(body, LV_SIZE_CONTENT);
         lv_obj_set_flag(body, LV_OBJ_FLAG_SCROLLABLE, false);
         lv_obj_set_flag(body, LV_OBJ_FLAG_CLICKABLE, false);
-        lv_obj_set_style_radius(body, 32, 0);
-        lv_obj_set_style_pad_hor(body, 20, 0);
-        lv_obj_set_style_pad_ver(body, 14, 0);
-        lv_obj_set_style_pad_row(body, 4, 0);
+        lv_obj_set_style_radius(body, BUBBLE_RADIUS, 0);
+        lv_obj_set_style_pad_hor(body, BUBBLE_PAD_HOR, 0);
+        lv_obj_set_style_pad_ver(body, BUBBLE_PAD_VER, 0);
+        lv_obj_set_style_pad_row(body, BUBBLE_PAD_ROW, 0);
         lv_obj_set_style_layout(body, LV_LAYOUT_FLEX, 0);
         lv_obj_set_style_flex_flow(body, LV_FLEX_FLOW_COLUMN, 0);
         lv_obj_set_style_flex_cross_place(body, LV_FLEX_ALIGN_CENTER, 0);

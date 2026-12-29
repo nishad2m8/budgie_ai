@@ -17,7 +17,7 @@
 		<preview name="light" width="160" height="70" style_bg_color="#color_card" style_bg_opa="255" style_pad_all="16"/>
 	</previews>
 
-	<view extends="lv_button" flex_grow="1" height="40" click_focusable="false">
+	<view extends="lv_button" flex_grow="1" height="#option_h" click_focusable="false">
 		<style name="style_option"/>
 		<style name="style_option_pressed" selector="pressed"/>
 		<style name="style_option_checked" selector="checked"/>

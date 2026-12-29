@@ -10,11 +10,12 @@
 #include "budgie_ui.h"
 
 #define REPLY_BUBBLE           "bubble_talking"
-#define REPLY_TEXT_WIDTH       260
+/* Sizes for a 480 px screen, scaled by ui_px() */
+#define POPUP_MARGIN           40      /* min space above and below, together */
 #define REPLY_SCROLL_DELAY_MS  1500    /* show the start of a long reply before it scrolls */
 #define POPUP_WIDTH            420
 #define POPUP_MAX_HEIGHT       400
-#define POPUP_RADIUS           24
+#define REPLY_POPUP_RADIUS           24
 #define POPUP_PAD              24
 #define POPUP_ROW_GAP          12
 #define POPUP_TEXT_LINE_SPACE  4
@@ -98,38 +99,39 @@ void ui_reply_show_popup(lv_obj_t *screen, const char *title, const char *text)
         popup_close();
         return;
     }
-    lv_obj_set_width(card, POPUP_WIDTH);
+    lv_obj_set_width(card, ui_px(POPUP_WIDTH));
     lv_obj_set_height(card, LV_SIZE_CONTENT);
-    lv_obj_set_style_max_height(card, POPUP_MAX_HEIGHT, LV_PART_MAIN);
+    lv_obj_set_style_max_height(card, LV_MIN(ui_px(POPUP_MAX_HEIGHT), LV_VER_RES - ui_px(POPUP_MARGIN)), LV_PART_MAIN);
     lv_obj_center(card);
-    lv_obj_set_style_radius(card, POPUP_RADIUS, LV_PART_MAIN);
+    lv_obj_set_style_radius(card, ui_px(REPLY_POPUP_RADIUS), LV_PART_MAIN);
     lv_obj_set_style_bg_color(card, COLOR_BUBBLE_BG, LV_PART_MAIN);
     lv_obj_set_style_border_color(card, COLOR_BUBBLE_BORDER, LV_PART_MAIN);
     lv_obj_set_style_border_width(card, 1, LV_PART_MAIN);
-    lv_obj_set_style_pad_all(card, POPUP_PAD, LV_PART_MAIN);
-    lv_obj_set_style_pad_row(card, POPUP_ROW_GAP, LV_PART_MAIN);
-    lv_obj_set_style_shadow_width(card, POPUP_SHADOW_WIDTH, LV_PART_MAIN);
+    lv_obj_set_style_pad_all(card, ui_px(POPUP_PAD), LV_PART_MAIN);
+    lv_obj_set_style_pad_row(card, ui_px(POPUP_ROW_GAP), LV_PART_MAIN);
+    lv_obj_set_style_shadow_width(card, ui_px(POPUP_SHADOW_WIDTH), LV_PART_MAIN);
     lv_obj_set_style_shadow_opa(card, LV_OPA_20, LV_PART_MAIN);
     lv_obj_set_flex_flow(card, LV_FLEX_FLOW_COLUMN);
 
     lv_obj_t *title_label = popup_label(card, title, font_bubble_title);
     lv_obj_set_width(title_label, lv_pct(100));
     lv_label_set_long_mode(title_label, LV_LABEL_LONG_MODE_WRAP);
-    lv_obj_set_style_pad_right(title_label, POPUP_TITLE_PAD_RIGHT, LV_PART_MAIN);
+    lv_obj_set_style_pad_right(title_label, ui_px(POPUP_TITLE_PAD_RIGHT), LV_PART_MAIN);
     lv_obj_t *text_label = popup_label(card, text, font_bubble_text);
     lv_obj_set_width(text_label, lv_pct(100));
     lv_label_set_long_mode(text_label, LV_LABEL_LONG_MODE_WRAP);
-    lv_obj_set_style_text_line_space(text_label, POPUP_TEXT_LINE_SPACE, LV_PART_MAIN);
+    lv_obj_set_style_text_line_space(text_label, ui_px(POPUP_TEXT_LINE_SPACE), LV_PART_MAIN);
 
     lv_obj_t *close = lv_button_create(card);
     if (close == NULL) {
         return;   /* the backdrop still closes the popup */
     }
     lv_obj_add_flag(close, LV_OBJ_FLAG_IGNORE_LAYOUT);
-    lv_obj_set_size(close, POPUP_CLOSE_SIZE, POPUP_CLOSE_SIZE);
-    lv_obj_align(close, LV_ALIGN_TOP_RIGHT, POPUP_CLOSE_X, POPUP_CLOSE_Y);
+    lv_obj_set_size(close, ui_px(POPUP_CLOSE_SIZE), ui_px(POPUP_CLOSE_SIZE));
+    lv_obj_align(close, LV_ALIGN_TOP_RIGHT, ui_px(POPUP_CLOSE_X), ui_px(POPUP_CLOSE_Y));
     lv_obj_add_style(close, &style_round_btn, LV_PART_MAIN);
     lv_obj_add_style(close, &style_round_btn_pressed, LV_STATE_PRESSED);
+    lv_obj_set_ext_click_area(close, ui_touch_margin());
     lv_obj_set_name(close, "reply_close_btn");
     lv_obj_add_event_cb(close, close_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_t *icon = lv_image_create(close);
@@ -155,7 +157,7 @@ void ui_reply_init(void)
     }
 
     /* One line, so a long reply cannot push the bubble into the buttons */
-    lv_obj_set_width(s_reply.text, REPLY_TEXT_WIDTH);
+    lv_obj_set_width(s_reply.text, app_ui_internal_bubble_text_width(s_reply.text));
     lv_obj_set_height(s_reply.text,
                       lv_font_get_line_height(lv_obj_get_style_text_font(s_reply.text, LV_PART_MAIN)));
     lv_obj_set_style_text_align(s_reply.text, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);

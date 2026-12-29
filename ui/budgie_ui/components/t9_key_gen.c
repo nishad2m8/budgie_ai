@@ -41,8 +41,8 @@ lv_obj_t * t9_key_create(lv_obj_t * parent, const char * digit, const char * let
     if (budgie_ui_check_target(BUDGIE_UI_TARGET_ALL)) {
         lv_obj_t * lv_button_0 = lv_button_create(parent);
         lv_obj_set_name_static(lv_button_0, "t9_key_#");
-        lv_obj_set_width(lv_button_0, 108);
-        lv_obj_set_height(lv_button_0, 47);
+        lv_obj_set_width(lv_button_0, KEY_W);
+        lv_obj_set_height(lv_button_0, KEY_H);
         lv_obj_set_flag(lv_button_0, LV_OBJ_FLAG_CLICK_FOCUSABLE, false);
 
         lv_obj_add_style(lv_button_0, &style_key, 0);
@@ -58,8 +58,8 @@ lv_obj_t * t9_key_create(lv_obj_t * parent, const char * digit, const char * let
         lv_obj_set_name(digit_label, "digit_label");
         lv_label_set_text(digit_label, digit);
         lv_obj_set_align(digit_label, LV_ALIGN_TOP_RIGHT);
-        lv_obj_set_x(digit_label, -8);
-        lv_obj_set_y(digit_label, 3);
+        lv_obj_set_x(digit_label, KEY_DIGIT_X);
+        lv_obj_set_y(digit_label, KEY_DIGIT_Y);
         lv_obj_set_style_text_font(digit_label, font_key_digit, 0);
         lv_obj_set_style_text_color(digit_label, COLOR_MUTED, 0);
 

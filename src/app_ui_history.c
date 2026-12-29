@@ -22,20 +22,21 @@
 #define IDLE_BUBBLE            "bubble_idle"
 #define HISTORY_MAX            APP_CONFIG_HISTORY_TURNS_MAX
 #define TEXT_MAX               4096
+/* Sizes below are for a 480 px screen, scaled by ui_px() */
 /* SCREEN_ANIM_MS: per-target screen transition time from budgie_ui (0 = instant) */
 #define HEADER_BTN_SIZE        44
 #define HEADER_BTN_X           8
 #define HEADER_BTN_Y           6
 #define TITLE_Y                16
 #define CLEAR_BTN_HEIGHT       36
-#define CLEAR_BTN_X            (-12)
-#define CLEAR_BTN_Y            10
+#define HISTORY_CLEAR_BTN_X            (-12)
+#define HISTORY_CLEAR_BTN_Y            10
 #define CLEAR_BTN_PAD_HOR      14
 #define LIST_X                 16
 #define LIST_Y                 64
 #define LIST_W                 448
 #define LIST_GAP               10
-#define CARD_RADIUS            20
+#define HISTORY_CARD_RADIUS            20
 #define CARD_PAD               14
 #define CARD_PAD_RIGHT         56      /* room for the delete button */
 #define CARD_ROW_GAP           4
@@ -133,14 +134,14 @@ static void add_card(size_t index)
 
     lv_obj_t *card = lv_obj_create(s_hist.list);
     lv_obj_set_size(card, lv_pct(100), LV_SIZE_CONTENT);
-    lv_obj_set_style_radius(card, CARD_RADIUS, LV_PART_MAIN);
+    lv_obj_set_style_radius(card, ui_px(HISTORY_CARD_RADIUS), LV_PART_MAIN);
     lv_obj_set_style_bg_color(card, COLOR_CARD, LV_PART_MAIN);
     lv_obj_set_style_bg_color(card, COLOR_KEY_PRESSED, LV_STATE_PRESSED);
     lv_obj_set_style_border_color(card, COLOR_BUBBLE_BORDER, LV_PART_MAIN);
     lv_obj_set_style_border_width(card, 1, LV_PART_MAIN);
-    lv_obj_set_style_pad_all(card, CARD_PAD, LV_PART_MAIN);
-    lv_obj_set_style_pad_right(card, CARD_PAD_RIGHT, LV_PART_MAIN);
-    lv_obj_set_style_pad_row(card, CARD_ROW_GAP, LV_PART_MAIN);
+    lv_obj_set_style_pad_all(card, ui_px(CARD_PAD), LV_PART_MAIN);
+    lv_obj_set_style_pad_right(card, ui_px(CARD_PAD_RIGHT), LV_PART_MAIN);
+    lv_obj_set_style_pad_row(card, ui_px(CARD_ROW_GAP), LV_PART_MAIN);
     lv_obj_set_flex_flow(card, LV_FLEX_FLOW_COLUMN);
     lv_obj_remove_flag(card, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_event_cb(card, card_clicked_cb, LV_EVENT_CLICKED, user_data);
@@ -153,19 +154,20 @@ static void add_card(size_t index)
 
     lv_obj_t *answer = add_label(card, ascii(entry->assistant), font_bubble_text, COLOR_MUTED);
     lv_obj_set_width(answer, lv_pct(100));
-    lv_obj_set_height(answer, ANSWER_LINES * lv_font_get_line_height(font_bubble_text) + TEXT_LINE_SPACE);
-    lv_obj_set_style_text_line_space(answer, TEXT_LINE_SPACE, LV_PART_MAIN);
+    lv_obj_set_height(answer, ANSWER_LINES * lv_font_get_line_height(font_bubble_text) + ui_px(TEXT_LINE_SPACE));
+    lv_obj_set_style_text_line_space(answer, ui_px(TEXT_LINE_SPACE), LV_PART_MAIN);
     lv_label_set_long_mode(answer, LV_LABEL_LONG_MODE_DOTS);
 
     lv_obj_t *del = lv_button_create(card);
     lv_obj_add_flag(del, LV_OBJ_FLAG_IGNORE_LAYOUT);
-    lv_obj_set_size(del, DELETE_SIZE, DELETE_SIZE);
-    lv_obj_align(del, LV_ALIGN_RIGHT_MID, DELETE_X, 0);
+    lv_obj_set_size(del, ui_px(DELETE_SIZE), ui_px(DELETE_SIZE));
+    lv_obj_align(del, LV_ALIGN_RIGHT_MID, ui_px(DELETE_X), 0);
     lv_obj_set_style_radius(del, LV_RADIUS_CIRCLE, LV_PART_MAIN);
     lv_obj_set_style_bg_color(del, COLOR_DANGER_HALO, LV_PART_MAIN);
     lv_obj_set_style_bg_color(del, COLOR_DANGER, LV_STATE_PRESSED);
     lv_obj_set_style_shadow_width(del, 0, LV_PART_MAIN);
     lv_obj_add_event_cb(del, delete_clicked_cb, LV_EVENT_CLICKED, user_data);
+    lv_obj_set_ext_click_area(del, ui_touch_margin());
     lv_obj_set_name(del, "history_delete_btn");
     lv_obj_t *icon = lv_image_create(del);
     lv_image_set_src(icon, img_icon_close_small);
@@ -179,15 +181,15 @@ static void add_empty_state(void)
     lv_obj_t *avatar = lv_image_create(s_hist.list);
     lv_image_set_src(avatar, img_budgie_avatar);
     lv_obj_add_flag(avatar, LV_OBJ_FLAG_IGNORE_LAYOUT);
-    lv_obj_align(avatar, LV_ALIGN_CENTER, 0, EMPTY_AVATAR_Y - LIST_Y / 2);
+    lv_obj_align(avatar, LV_ALIGN_CENTER, 0, ui_px(EMPTY_AVATAR_Y) - ui_px(LIST_Y) / 2);
     lv_obj_t *title = add_label(s_hist.list, "No conversations yet", font_bubble_title, COLOR_TEXT);
     lv_obj_add_flag(title, LV_OBJ_FLAG_IGNORE_LAYOUT);
-    lv_obj_align(title, LV_ALIGN_CENTER, 0, EMPTY_TITLE_Y - LIST_Y / 2);
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, ui_px(EMPTY_TITLE_Y) - ui_px(LIST_Y) / 2);
     lv_obj_set_name(title, "history_empty");
     lv_obj_t *hint = add_label(s_hist.list, "Ask me something with the mic or keyboard.", font_bubble_text,
                                COLOR_MUTED);
     lv_obj_add_flag(hint, LV_OBJ_FLAG_IGNORE_LAYOUT);
-    lv_obj_align(hint, LV_ALIGN_CENTER, 0, EMPTY_HINT_Y - LIST_Y / 2);
+    lv_obj_align(hint, LV_ALIGN_CENTER, 0, ui_px(EMPTY_HINT_Y) - ui_px(LIST_Y) / 2);
 }
 
 static void rebuild(void)
@@ -235,7 +237,7 @@ static void dialog_button(lv_obj_t *row, const char *text, const char *name, boo
 {
     lv_obj_t *btn = lv_button_create(row);
     lv_obj_set_flex_grow(btn, 1);
-    lv_obj_set_height(btn, DIALOG_BTN_HEIGHT);
+    lv_obj_set_height(btn, ui_px(DIALOG_BTN_HEIGHT));
     lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, LV_PART_MAIN);
     lv_obj_set_style_shadow_width(btn, 0, LV_PART_MAIN);
     lv_obj_set_style_bg_color(btn, danger ? COLOR_DANGER : COLOR_KEY_FN, LV_PART_MAIN);
@@ -258,13 +260,13 @@ static void clear_all_cb(lv_event_t *e)
     lv_obj_set_name(dim, "history_confirm");
 
     lv_obj_t *card = lv_obj_create(dim);
-    lv_obj_set_size(card, DIALOG_WIDTH, LV_SIZE_CONTENT);
+    lv_obj_set_size(card, ui_px(DIALOG_WIDTH), LV_SIZE_CONTENT);
     lv_obj_center(card);
-    lv_obj_set_style_radius(card, DIALOG_RADIUS, LV_PART_MAIN);
+    lv_obj_set_style_radius(card, ui_px(DIALOG_RADIUS), LV_PART_MAIN);
     lv_obj_set_style_bg_color(card, COLOR_BUBBLE_BG, LV_PART_MAIN);
     lv_obj_set_style_border_color(card, COLOR_BUBBLE_BORDER, LV_PART_MAIN);
-    lv_obj_set_style_pad_all(card, DIALOG_PAD, LV_PART_MAIN);
-    lv_obj_set_style_pad_row(card, DIALOG_ROW_GAP, LV_PART_MAIN);
+    lv_obj_set_style_pad_all(card, ui_px(DIALOG_PAD), LV_PART_MAIN);
+    lv_obj_set_style_pad_row(card, ui_px(DIALOG_ROW_GAP), LV_PART_MAIN);
     lv_obj_set_flex_flow(card, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(card, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
 
@@ -278,8 +280,8 @@ static void clear_all_cb(lv_event_t *e)
     lv_obj_t *row = lv_obj_create(card);
     lv_obj_remove_style_all(row);
     lv_obj_set_size(row, lv_pct(100), LV_SIZE_CONTENT);
-    lv_obj_set_style_pad_top(row, DIALOG_BTN_TOP, LV_PART_MAIN);
-    lv_obj_set_style_pad_column(row, DIALOG_BTN_GAP, LV_PART_MAIN);
+    lv_obj_set_style_pad_top(row, ui_px(DIALOG_BTN_TOP), LV_PART_MAIN);
+    lv_obj_set_style_pad_column(row, ui_px(DIALOG_BTN_GAP), LV_PART_MAIN);
     lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
     dialog_button(row, "Cancel", "history_cancel_btn", false, dialog_close_cb);
     dialog_button(row, "Clear all", "history_clear_confirm_btn", true, dialog_clear_cb);
@@ -312,13 +314,14 @@ static void back_cb(lv_event_t *e)
 static void build_header(void)
 {
     lv_obj_t *back = lv_button_create(s_hist.screen);
-    lv_obj_set_size(back, HEADER_BTN_SIZE, HEADER_BTN_SIZE);
-    lv_obj_set_pos(back, HEADER_BTN_X, HEADER_BTN_Y);
+    lv_obj_set_size(back, ui_px(HEADER_BTN_SIZE), ui_px(HEADER_BTN_SIZE));
+    lv_obj_set_pos(back, ui_px(HEADER_BTN_X), ui_px(HEADER_BTN_Y));
     lv_obj_set_style_radius(back, LV_RADIUS_CIRCLE, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(back, LV_OPA_TRANSP, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(back, LV_OPA_COVER, LV_STATE_PRESSED);
     lv_obj_set_style_bg_color(back, COLOR_KEY_PRESSED, LV_STATE_PRESSED);
     lv_obj_set_style_shadow_width(back, 0, LV_PART_MAIN);
+    lv_obj_set_ext_click_area(back, ui_touch_margin());
     lv_obj_set_name(back, "history_back_btn");
     lv_obj_add_event_cb(back, back_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_t *icon = lv_image_create(back);
@@ -326,17 +329,18 @@ static void build_header(void)
     lv_obj_center(icon);
 
     lv_obj_t *title = add_label(s_hist.screen, "History", font_status, COLOR_TEXT);
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, TITLE_Y);
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, ui_px(TITLE_Y));
 
     lv_obj_t *clear = lv_button_create(s_hist.screen);
-    lv_obj_set_size(clear, LV_SIZE_CONTENT, CLEAR_BTN_HEIGHT);
-    lv_obj_align(clear, LV_ALIGN_TOP_RIGHT, CLEAR_BTN_X, CLEAR_BTN_Y);
+    lv_obj_set_size(clear, LV_SIZE_CONTENT, ui_px(CLEAR_BTN_HEIGHT));
+    lv_obj_align(clear, LV_ALIGN_TOP_RIGHT, ui_px(HISTORY_CLEAR_BTN_X), ui_px(HISTORY_CLEAR_BTN_Y));
     lv_obj_set_style_radius(clear, LV_RADIUS_CIRCLE, LV_PART_MAIN);
     lv_obj_set_style_bg_color(clear, COLOR_DANGER_HALO, LV_PART_MAIN);
     lv_obj_set_style_bg_color(clear, COLOR_DANGER_HALO, LV_STATE_DISABLED);
     lv_obj_set_style_opa(clear, LV_OPA_40, LV_STATE_DISABLED);
     lv_obj_set_style_shadow_width(clear, 0, LV_PART_MAIN);
-    lv_obj_set_style_pad_hor(clear, CLEAR_BTN_PAD_HOR, LV_PART_MAIN);
+    lv_obj_set_style_pad_hor(clear, ui_px(CLEAR_BTN_PAD_HOR), LV_PART_MAIN);
+    lv_obj_set_ext_click_area(clear, ui_touch_margin());
     lv_obj_set_name(clear, "history_clear_btn");
     lv_obj_add_event_cb(clear, clear_all_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_center(add_label(clear, "Clear all", font_body, COLOR_DANGER));
@@ -368,10 +372,10 @@ static void open_history(void)
     build_header();
     s_hist.list = lv_obj_create(screen);
     lv_obj_remove_style_all(s_hist.list);
-    lv_obj_set_pos(s_hist.list, LIST_X, LIST_Y);
-    lv_obj_set_size(s_hist.list, LIST_W, LV_VER_RES - LIST_Y);
-    lv_obj_set_style_pad_row(s_hist.list, LIST_GAP, LV_PART_MAIN);
-    lv_obj_set_style_pad_bottom(s_hist.list, LIST_GAP, LV_PART_MAIN);
+    lv_obj_set_pos(s_hist.list, ui_px(LIST_X), ui_px(LIST_Y));
+    lv_obj_set_size(s_hist.list, ui_px(LIST_W), LV_VER_RES - ui_px(LIST_Y));
+    lv_obj_set_style_pad_row(s_hist.list, ui_px(LIST_GAP), LV_PART_MAIN);
+    lv_obj_set_style_pad_bottom(s_hist.list, ui_px(LIST_GAP), LV_PART_MAIN);
     lv_obj_set_flex_flow(s_hist.list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(s_hist.list, LV_DIR_VER);
     lv_obj_set_name(s_hist.list, "history_list");

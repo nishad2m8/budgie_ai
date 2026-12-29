@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Template board: every function of board.h and board_audio.h, stubbed.
+// Template board: every function of board.h, board_audio.h and board_camera.h,
+// stubbed.
 // Replace the stubs one area at a time (display first). Splitting into
 // board_display.c / board_audio.c / ... like the Waveshare C6 board is
 // recommended once they grow.
 
 #include "board.h"
 #include "board_audio.h"
+#include "board_camera.h"
 #include "board_pins.h"
 
 #include "esp_log.h"
@@ -20,6 +22,7 @@ static const board_info_t s_info = {
     .has_battery = false,
     .can_power_off = false,
     .has_talk_button = false,
+    .has_camera = false,
     .audio_record_rate = 16000,
     .audio_max_record_ms = 20000,   /* with PSRAM; ~8000 + audio_compress without */
     .audio_compress = false,        /* true on boards without PSRAM */
@@ -54,3 +57,9 @@ esp_err_t board_audio_spk_open(uint32_t sample_rate, uint8_t volume) { return ES
 esp_err_t board_audio_spk_write(const int16_t *pcm, size_t samples) { return ESP_ERR_NOT_SUPPORTED; }
 esp_err_t board_audio_spk_set_volume(uint8_t volume) { return ESP_ERR_NOT_SUPPORTED; }
 void board_audio_spk_close(void) {}
+
+/* Camera: set has_camera and camera_h_res / camera_v_res when these work */
+esp_err_t board_camera_start(void) { return ESP_ERR_NOT_SUPPORTED; }
+esp_err_t board_camera_read(uint16_t *rgb565) { return ESP_ERR_NOT_SUPPORTED; }
+esp_err_t board_camera_encode_jpeg(const uint16_t *rgb565, uint8_t **jpeg, size_t *jpeg_len) { return ESP_ERR_NOT_SUPPORTED; }
+void board_camera_stop(void) {}

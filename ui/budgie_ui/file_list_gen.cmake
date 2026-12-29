@@ -11,37 +11,68 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/status_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/t9_key_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_body_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_body_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_bubble_text_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_bubble_text_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_bubble_title_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_bubble_title_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_key_digit_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_key_digit_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_row_title_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_row_title_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_status_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_status_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/fonts/font_title_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_title_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_battery_frame_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_avatar_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_avatar_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_idle_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_idle_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_listening_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_listening_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_love_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_love_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_talking_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_talking_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_thinking_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_thinking_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_wave_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_budgie_wave_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_back_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_back_light_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_back_light_m5stack_cores3_lite_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_back_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_backspace_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_backspace_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_camera_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_camera_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_camera_small_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_camera_small_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_close_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_close_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_close_small_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_close_small_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_keyboard_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_keyboard_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_mic_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_mic_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_photo_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_photo_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_send_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_send_large_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_send_large_m5stack_cores3_lite_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_send_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_settings_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_icon_settings_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_0_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_0_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_1_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_1_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_2_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_2_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_3_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_wifi_3_m5stack_cores3_lite_data.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/camera_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/chat_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/home_gen.c

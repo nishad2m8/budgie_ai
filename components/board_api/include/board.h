@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Board interface. Every board in boards/<name>/board implements this file;
-// the application (src/, components/) only ever includes board.h and
-// board_audio.h, never a GPIO number or a chip driver.
+// the application (src/, components/) only ever includes board.h, board_audio.h
+// and board_camera.h, never a GPIO number or a chip driver.
 //
 // Call order: board_init() first, then any other function.
 #pragma once
@@ -26,6 +26,9 @@ typedef struct {
     bool has_battery;            /* board_power_read_battery() can succeed */
     bool can_power_off;          /* board_power_off() may cut power on battery */
     bool has_talk_button;        /* a physical push-to-talk key exists */
+    bool has_camera;             /* board_camera.h works */
+    uint16_t camera_h_res;       /* camera frame size; 0 without a camera */
+    uint16_t camera_v_res;
     /* Memory profile: boards without PSRAM use smaller buffers */
     uint32_t audio_record_rate;  /* microphone rate (Hz) */
     uint32_t audio_max_record_ms;/* recording buffer length */
